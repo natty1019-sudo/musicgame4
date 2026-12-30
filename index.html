@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>彩虹長笛節奏祭</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="長笛節奏祭">
+<meta name="theme-color" content="#1d5c4a">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#3a2a4a;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{min-height:100%}
+.bgT{background:radial-gradient(circle at 50% 0,#ffe7f3,#e9e0ff 60%,#d6e8ff);min-height:100vh}
+.bgS{background:linear-gradient(#f4efff,#ffeef6);min-height:100vh;padding-bottom:40px}
+.bgP{background:#1d1638;height:100vh;overflow:hidden}
+/* 標題 */
+.title{max-width:640px;margin:0 auto;padding:28px 18px;text-align:center}
+.tl{display:flex;align-items:center;justify-content:center;gap:10px}
+.title h1{margin:0;font-size:clamp(34px,8vw,52px);line-height:1.1;letter-spacing:3px;color:#5b3fa0;text-shadow:3px 3px 0 #fff,5px 5px 0 #ffc2de;text-align:left}
+.mk{display:flex;justify-content:center;gap:5px;margin:18px auto 6px}
+.mk i{width:34px;height:60px;border-radius:0 0 10px 10px;border:3px solid #3a2a4a;border-top-width:8px}
+.q{font-size:20px;font-weight:900;margin:20px 0 12px}
+.pick{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.pl{width:200px;background:#fff;border:4px solid #3a2a4a;border-radius:26px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 #3a2a4a;transition:transform .1s}
+.pl:active{transform:translateY(4px);box-shadow:0 2px 0 #3a2a4a}
+.pl b{font-size:22px}.pl small{font-weight:900;color:#e0a800;font-size:16px}
+.pl.cla{background:#eef3ff}.pl.tpt{background:#fff6dc}
+.hint{color:#7a6a8a;font-weight:700;margin-top:22px}
+/* 上方列 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;max-width:820px;margin:0 auto}
+.ib{width:44px;height:44px;border-radius:14px;border:3px solid #3a2a4a;background:#fff;font-size:22px;font-weight:900;line-height:1}
+.who{display:flex;align-items:center;gap:6px;font-size:20px}
+.tot{font-size:22px;font-weight:900;color:#e0a800;background:#fff;border:3px solid #3a2a4a;border-radius:14px;padding:4px 12px}
+.menu{display:flex;gap:10px;justify-content:center;margin:4px 0 12px}
+.menu button{border:3px solid #3a2a4a;border-radius:16px;background:#fff;padding:8px 16px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #3a2a4a}
+.songs{max-width:820px;margin:0 auto;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.song{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid #3a2a4a;border-radius:20px;padding:12px;box-shadow:0 4px 0 rgba(58,42,74,.35)}
+.song .no{flex:none;width:44px;height:44px;border-radius:50%;background:#ffd43b;border:3px solid #3a2a4a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.song .si{flex:1;min-width:0}.song .si>b{font-size:19px;display:block;margin-bottom:4px}
+.song.lock{opacity:.6;background:#eee}.song.lock .no{background:#ccc}.song .lk{font-size:24px}
+.dr{display:flex;gap:8px;flex-wrap:wrap}.dr>span{display:flex;flex-direction:column;font-size:12px;font-weight:800;color:#7a6a8a}
+.srow i{font-style:normal;color:#d8d0e2;font-size:15px}.srow i.on{color:#ffb300}
+.srow .fc{font-style:normal;font-size:10px;background:#ff5c8a;color:#fff;border-radius:6px;padding:0 4px;margin-left:2px}
+/* 彈出視窗 */
+.ov,.res{position:fixed;inset:0;background:rgba(30,20,50,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:14px}
+.box{background:#fff;border:4px solid #3a2a4a;border-radius:26px;padding:18px;width:min(460px,100%);max-height:94vh;overflow:auto;text-align:center}
+.box h2{margin:0 0 6px;font-size:26px}
+.tip{font-weight:700;color:#5a4a6a;margin:6px 0}
+.mini{background:#fffaf0;border:2px dashed #d8c8e8;border-radius:14px;padding:4px 8px;margin:8px 0}
+.dbtn{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.go{display:flex;flex-direction:column;align-items:center;width:100%;border:3px solid #3a2a4a;border-radius:18px;background:#7cd4a0;padding:8px;box-shadow:0 4px 0 #3a2a4a;margin:6px 0}
+.go b{font-size:20px}.go small{font-weight:700;font-size:12px}
+.go.d0{background:#9be3b6}.go.d1{background:#ffd76a}.go.d2{background:#ff9fb8}.go.alt{background:#c9d6ff}
+.prac{width:100%;margin-top:6px;border:3px dashed #3a2a4a;border-radius:18px;background:#f3eefc;padding:8px;display:flex;flex-direction:column;align-items:center}
+.prac b{font-size:17px}.prac small{font-weight:700;font-size:12px}
+.x{margin-top:8px;border:0;background:none;font-weight:800;color:#7a6a8a;font-size:15px;padding:6px 14px}
+.toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:#3a2a4a;color:#fff;padding:10px 18px;border-radius:14px;font-weight:900;z-index:50}
+/* 演奏畫面 */
+.play{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.hud{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#2a2050;color:#fff}
+.hud .ib{flex:none;background:#fff;color:#3a2a4a;font-size:15px}
+.sn{display:flex;flex-direction:column;min-width:0;flex:none;max-width:30%}.sn b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sn small{font-weight:700;color:#c8b8ff}
+.gauge{flex:1;height:20px;background:#120c28;border:3px solid #fff;border-radius:12px;position:relative;overflow:hidden}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ff9b5c,#ffd23f);transition:width .15s}
+.gauge i.ok{background:linear-gradient(90deg,#ffd23f,#ff5ca8)}
+.gauge em{position:absolute;left:70%;top:-2px;bottom:-2px;width:3px;background:#fff}
+.gauge>span{position:absolute;left:calc(70% + 5px);top:0;font-size:10px;font-weight:900;line-height:14px;color:#fff}
+.sc{font-size:24px;font-weight:900;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.prog{flex:1;text-align:center;font-weight:900;font-size:20px}
+#masc{flex:none;width:52px;height:52px}
+.stage{flex:1;position:relative;min-height:0}
+#cv{display:block;position:absolute;inset:0}
+.kb{display:flex;height:min(30vh,210px);background:#2a2050;padding:0 4px 6px;gap:4px;touch-action:none}
+.key{flex:1;background:#fffdf8;border:3px solid #2a2040;border-top:0;border-radius:0 0 14px 14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;transition:transform .05s}
+.key i{position:absolute;left:0;right:0;top:0;height:12px}
+.key b{font-size:clamp(14px,2.6vw,22px);font-weight:900}
+.key u{text-decoration:none;font-size:11px;color:#b0a8c0;font-weight:700}
+.key.hit{background:#fff1a8;transform:translateY(3px)}.key.bad{background:#ffd0d8;transform:translateX(3px)}
+.kb.try{max-width:640px;margin:20px auto;height:160px;border-radius:16px;padding-top:6px}
+/* 結果 */
+.res .box{width:min(520px,100%)}
+.rm{display:flex;align-items:center;justify-content:center;gap:10px}
+.big i{font-style:normal;font-size:52px;color:#e3dcea;display:inline-block}
+.big i.on{color:#ffb300;animation:pop .5s backwards}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.score{font-size:42px;font-weight:900}.score small{font-size:18px;margin-left:2px}.score em{font-style:normal;font-size:14px;background:#ff5c8a;color:#fff;border-radius:8px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.cnt{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.cnt>span{background:#f4efff;border-radius:12px;padding:4px 10px;font-weight:800;font-size:13px;display:flex;flex-direction:column}.cnt b{font-size:20px}
+.fcb{background:#ff5c8a;color:#fff;font-weight:900;border-radius:12px;padding:6px;margin:6px 0}
+.newu{background:#fff6d6;border:2px solid #ffd43b;border-radius:14px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.newu>b{width:100%}.newu>span{background:#fff;border-radius:10px;padding:2px 8px;font-weight:800;font-size:14px}
+.lesson{background:#f0f7ff;border-radius:16px;padding:8px;margin:10px 0}
+.lesson h3{margin:2px 0 6px;font-size:16px}
+.fgs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fg{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:12px;padding:4px 6px;border:2px solid #e0d8ec;min-width:70px}
+.fg>b{border:2px solid #3a2a4a;border-radius:8px;padding:0 8px;font-size:14px;margin-bottom:2px}
+.later{font-size:11px;font-weight:800;color:#7a6a8a;height:70px;display:flex;align-items:center;text-align:center}
+.sm{font-size:13px;color:#6a5a7a;font-weight:700;margin:6px 4px}.sm.c{text-align:center}
+.rb{display:flex;gap:10px}.rb .go{flex:1}
+/* 商店、教室 */
+.sh{max-width:820px;margin:14px auto 8px;padding:0 16px;font-size:17px}
+.shop{max-width:820px;margin:0 auto;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.it{border:3px solid #3a2a4a;border-radius:18px;background:#fff;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.it b{font-size:17px}.it small{font-weight:700;color:#7a6a8a}
+.it.sel{box-shadow:0 0 0 4px #ffb300}.it.lock{opacity:.5}
+.it.th b,.it.th small{color:#fff}
+.sw{display:flex;gap:2px;margin-bottom:4px}.sw i{width:12px;height:22px;border-radius:0 0 4px 4px;border:1.5px solid #2a2040}
+.cls{max-width:700px;margin:0 auto;padding:0 14px}
+.cls h3{margin:14px 4px 8px}
+.card{background:#fff;border:3px solid #3a2a4a;border-radius:20px;padding:10px}
+/* 注音 */
+.zc{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .03em}
+.zc .bp{display:inline-flex;flex-direction:row;align-items:stretch;font-size:.36em;line-height:1.02;margin-left:.08em;font-weight:700}
+.bp i{font-style:normal;display:block}
+.bp .sy{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bp .tn{font-weight:700;font-size:.95em;line-height:1;align-self:flex-end;margin:0 0 .3em .02em}
+.bp .lt{line-height:.6}
+small .zc .bp,.go small .zc .bp{font-size:.46em}
+.zc .bp i,.zc .bp span,.zc .bp b,.zc .h{display:block!important;width:auto!important;height:auto!important;min-width:0!important;background:none!important;border:0!important;margin:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;color:inherit!important;font-size:inherit;position:static!important;animation:none!important}
+.zc .h{display:inline!important}
+.zc .bp .sy{display:flex!important;flex-direction:column!important}
+.zc .bp b.tn{align-self:flex-end!important;margin:0 0 .3em .02em!important}
+.zc .bp i{font-size:inherit!important;color:inherit!important}
+.cnt em{font-style:normal}
+.hi{position:relative}.hi::before{content:'';position:absolute;left:50%;top:-3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.sec{max-width:820px;margin:22px auto 10px;padding:0 16px;font-size:19px;color:#8a3fb0}
+.song.adv{background:#fff7e8}.song.adv .no{background:#ff9f6b}
+.dr>span.dl{opacity:.5}.lkd{font-style:normal;font-size:13px}
+.go.off{background:#e6e0ec;opacity:.7}
+.tg{margin-top:8px;border:2px solid #3a2a4a;border-radius:14px;background:#fff;padding:6px 14px;font-weight:800;font-size:14px}
+.parent{margin-top:26px;border:2px dashed #9a8aaa;background:rgba(255,255,255,.6);border-radius:12px;padding:6px 14px;font-size:13px;font-weight:800;color:#6a5a7a}
+.menu .fpb{background:#ffe3ef}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 12px 10px}
+.chip{border:3px solid #3a2a4a;border-radius:999px;background:#fff;padding:6px 14px;font-weight:900}
+.chip.sel{background:#ffd43b}
+.rec{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:12px}
+.rec button{border:3px solid #3a2a4a;border-radius:14px;background:#fff;padding:6px 16px;font-weight:900;font-size:16px}
+.rec button.on{background:#ff6b6b;color:#fff}.rec button:disabled{opacity:.4}
+.fpw{overflow-x:auto;padding:0 8px 10px}
+.fp{position:relative;display:flex;height:min(46vh,320px);min-width:660px;max-width:1100px;margin:0 auto;background:#2a2050;border-radius:16px;padding:8px 4px 6px;gap:3px;touch-action:none}
+.wk{flex:1;background:#fffdf8;border:3px solid #2a2040;border-radius:0 0 12px 12px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.wk i{position:absolute;left:0;right:0;top:0;height:10px}
+.wk b{font-size:clamp(12px,2vw,18px);font-weight:900}
+.wk.dn{background:#fff1a8;transform:translateY(3px)}
+.bk{position:absolute;top:8px;height:58%;background:#2a2040;border:2px solid #120c28;border-radius:0 0 8px 8px;z-index:2;box-shadow:inset 0 -6px 0 #4a3a70}
+.bk.dn{background:#6a5aa0;box-shadow:none}
+
+.tr{display:flex;gap:8px;align-items:center}
+.zyb{border:3px solid #3a2a4a;border-radius:14px;background:#fff;padding:6px 10px;font-weight:900;font-size:14px}
+.jp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.jp>div{display:flex;flex-direction:column;align-items:center}
+.jp b{position:relative;width:40px;height:40px;border:2px solid #3a2a4a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.jp b i{position:absolute;top:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#3a2a4a}
+.jp small{font-weight:800}
+
+.startb{margin:26px auto 6px;display:block;border:4px solid #3a2a4a;border-radius:26px;background:#ffd43b;padding:14px 46px;font-size:26px;font-weight:900;box-shadow:0 6px 0 #3a2a4a}
+.startb:active{transform:translateY(4px);box-shadow:0 2px 0 #3a2a4a}
+.tst{font-weight:900;color:#e0a800;font-size:18px}
+/* 舞台首頁 */
+.bgT{background:radial-gradient(ellipse at 50% 30%,#5a3f9a 0%,#2e2160 55%,#1b1438 100%);min-height:100vh;overflow:hidden}
+.stg{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:clamp(40px,8vh,80px) 16px 30px;text-align:center}
+.curt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spot{position:absolute;left:50%;top:0;width:min(560px,90vw);height:100%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 70%,rgba(255,240,190,.32),rgba(255,240,190,0) 62%);pointer-events:none}
+.fnotes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fnotes i{position:absolute;bottom:-40px;font-style:normal;font-size:34px;font-weight:900;animation:floatn 7s linear infinite;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+@keyframes floatn{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:1}100%{transform:translateY(-105vh) rotate(20deg);opacity:0}}
+.ban{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.ban span{background:#ffd43b;border:4px solid #3a2a4a;border-radius:16px;padding:2px 18px;font-size:clamp(18px,3.6vw,26px);font-weight:900;color:#3a2a4a;transform:rotate(-3deg)}
+.ban b{font-size:clamp(46px,10vw,80px);line-height:1.05;color:#fff;letter-spacing:6px;text-shadow:0 4px 0 #ff5c8a,0 8px 0 #3a2a4a;margin-top:4px}
+.scene{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;margin:18px 0 6px}
+.scene .sp{width:min(330px,70vw)}.scene .sp svg{width:100%;height:auto;display:block}
+.sm2{margin-left:-30px;margin-bottom:6px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stg .startb{position:relative;z-index:2;font-size:28px;padding:14px 56px;margin-top:14px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.stg .tst{position:relative;z-index:2;color:#ffe28a;margin-top:12px;font-size:17px}
+.stg .parent{position:relative;z-index:2;margin-top:auto;background:rgba(255,255,255,.12);color:#d8ccf0;border-color:rgba(255,255,255,.35)}
+/* 歌單頁頂部 */
+.hero{max-width:820px;margin:6px auto 4px;padding:0 14px;display:flex;gap:14px;align-items:center}
+.hp{flex:none;border:3px solid #3a2a4a;border-radius:24px;background:#fff;padding:8px 8px 4px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 #3a2a4a}
+.hp span{font-weight:900;font-size:14px;margin-top:-2px}
+.hm{flex:1;display:grid;grid-template-columns:1fr;gap:10px}
+.hm button{display:flex;align-items:center;gap:10px;border:3px solid #3a2a4a;border-radius:18px;background:#fff;padding:10px 14px;font-weight:900;font-size:18px;box-shadow:0 4px 0 #3a2a4a;text-align:left}
+.hm button b{font-size:24px}
+.hm button:nth-child(1){background:#ffe3ef}.hm button:nth-child(2){background:#fff3c4}.hm button:nth-child(3){background:#dff1ff}
+.sec.sp{color:#d2398a}
+.song.spc{background:linear-gradient(135deg,#fff 60%,#ffe6f3)}.song.spc .no{background:#ff8cc6;color:#fff}
+/* 我的鋼琴 */
+.myp{max-width:860px;margin:0 auto;padding:0 14px}
+.prev{background:radial-gradient(ellipse at 50% 60%,#fff,#efe6ff);border:3px solid #3a2a4a;border-radius:26px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.prev svg{width:min(340px,80vw);height:auto}
+.tabs{display:flex;gap:6px;justify-content:center;margin:12px 0 2px;flex-wrap:wrap}
+.tabs button{border:3px solid #3a2a4a;border-radius:14px;background:#fff;padding:6px 16px;font-weight:900;font-size:16px}
+.tabs button.on{background:#ffd43b;box-shadow:0 3px 0 #3a2a4a}
+.it svg{display:block;height:auto}
+.swc{width:52px;height:52px;border-radius:50%;border:3px solid #3a2a4a;display:block;margin-bottom:4px}
+.tic{font-size:30px;font-weight:900;color:#9b7bff}
+@media (max-width:560px){.hero{flex-direction:column}.hm{width:100%}}
+/* 豎笛 */
+.bgT{background:radial-gradient(ellipse at 50% 30%,#3f6fb8 0%,#213f78 55%,#152a52 100%)}
+.tcl{width:min(520px,86vw);transform:rotate(-14deg);margin:30px 0 10px}.tcl svg{display:block;width:100%;height:auto}
+.hp svg{display:block}
+.play.cp{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#1f3d6e}
+.cp .stage{flex:1;min-height:120px;position:relative}
+.ctrl{position:relative;background:linear-gradient(#2c4f86,#1f3d6e);padding:4px 8px 6px;touch-action:none}
+.clbox{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1000/300}
+.clbox>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hk{position:absolute;width:8.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;touch-action:none;-webkit-user-select:none;user-select:none}
+.hk.on{background:radial-gradient(circle,rgba(255,138,60,.95) 0 46%,rgba(255,138,60,.25) 47%)}
+.hk.gd{box-shadow:0 0 0 5px #ffe066,0 0 18px 6px rgba(255,224,102,.9);animation:gdp .8s ease-in-out infinite}
+.hk.gd.on{box-shadow:0 0 0 5px #7ee081,0 0 16px 4px rgba(126,224,129,.9);animation:none}
+@keyframes gdp{50%{box-shadow:0 0 0 2px #ffe066,0 0 8px 2px rgba(255,224,102,.6)}}
+.hk.kA,.hk.kR{width:6.6%}
+.blowk{width:9.5%;border-radius:22px;background:rgba(255,255,255,.14);border:3px dashed rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
+.blowk span{color:#fff;font-weight:900;font-size:clamp(14px,2.4vw,24px)}
+.blowk.on{background:#ff8a3c;border-style:solid}
+.hand{position:absolute;top:2%;font-weight:900;color:#fff;font-size:clamp(12px,1.8vw,18px);background:rgba(0,0,0,.25);border-radius:10px;padding:0 10px}
+.hand.l{left:26%}.hand.r{left:62%}
+.now{text-align:center;color:#fff;font-weight:900;font-size:clamp(14px,2vw,20px);padding:2px 0 2px;display:flex;justify-content:center;align-items:center;gap:8px}
+.now i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;display:inline-block}
+.nm{position:relative;display:inline-block}
+.nm.hi::before,.nm.lo::after{content:'';position:absolute;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.nm.hi::before{top:-3px}.nm.lo::after{bottom:-3px}
+.micm{width:60px;height:12px;border:2px solid #fff;border-radius:8px;overflow:hidden}.micm i{display:block;height:100%;width:0;background:#7ee081}
+.unotes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.unotes span{border:2px solid #3a2a4a;border-radius:10px;padding:2px 10px;font-weight:900}
+.opt{margin:10px 0 2px}.opt>b{display:block;margin-bottom:4px}
+.seg{display:flex;gap:6px;justify-content:center}
+.seg button{flex:1;border:3px solid #3a2a4a;border-radius:14px;background:#fff;padding:6px 4px;display:flex;flex-direction:column;align-items:center}
+.seg button b{font-size:15px}.seg button small{font-size:11px;font-weight:700;color:#6a5a7a}
+.seg button.on{background:#ffd43b}
+.opt.c{max-width:520px;margin:6px auto 10px}
+.cfree .ctrl{border-radius:22px;max-width:1100px;margin:0 auto}
+.fstage{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 6px;background:#fff;border:3px solid #3a2a4a;border-radius:20px;max-width:420px;padding:4px 16px;min-height:130px}
+.fname{font-size:44px;font-weight:900;display:flex;flex-direction:column;align-items:center}.fname small{font-size:16px;color:#7a6a8a}
+.fg .clm{display:block}.fg>b{border:2px solid #3a2a4a;border-radius:8px;padding:0 10px;font-size:15px;margin-bottom:2px}
+.big1 .bign{display:flex;align-items:center;justify-content:center;gap:16px}.big1 .bign b{font-size:34px;border:3px solid #3a2a4a;border-radius:14px;padding:0 14px;display:inline-block}
+.big1 .bign small{display:block;font-weight:800;color:#7a6a8a;margin:4px 0}.sm3{padding:4px 10px!important;margin:4px 0!important}.sm3 b{font-size:15px!important}
+.big1 svg.cl{display:block;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 6px}
+.chip{border:3px solid #3a2a4a;border-radius:999px;background:#fff;padding:6px 14px;font-weight:900;font-size:16px}.chip.sel{background:#ffd43b}
+.prev svg{width:min(680px,92vw);height:auto}
+.hero .hp{padding:14px 10px 6px}
+.clbox text{fill:#fff}
+.lesson .fgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lesson .fg{padding:6px}
+.lesson .fg svg{width:100%;height:auto}
+/* 直立豎笛 */
+.pbody{flex:1;display:flex;min-height:0}
+.pbody .stage{flex:1;position:relative;min-width:0}
+.ctrlv{flex:none;height:100%;background:linear-gradient(90deg,#2c4f86,#1f3d6e);padding:4px 10px;touch-action:none;display:flex;justify-content:center}
+.cvbox{position:relative;height:100%;aspect-ratio:300/704}
+.cvbox>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cvbox .lb{fill:#fff}
+.ctrlv .hk{width:22%}
+.ctrlv .hk.kA,.ctrlv .hk.kR{width:17%}.ctrlv .hk.kE,.ctrlv .hk.kF{width:17%}
+.ctrlv .blowk{width:40%;aspect-ratio:1.6;border-radius:16px}
+.ctrlv .hand{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.stage .now{position:absolute;left:12px;bottom:12px;background:#3a2a4a;border-radius:14px;padding:6px 14px}
+.now.dk{background:#3a2a4a;border-radius:14px;max-width:420px;margin:6px auto;padding:6px}
+.fwrap{display:flex;height:100vh;height:100dvh}.fleft{flex:1;overflow:auto;padding-bottom:20px}
+.cfree .ctrlv{border-radius:0}
+.b1l{flex:1}.big1{display:flex;gap:10px;align-items:center}.b1r{background:#1f3d6e;border-radius:18px;padding:8px}
+.clv.dark .lb{fill:#fff}.clv .lb{fill:#3a2a4a}
+.lesson .fgs{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.lesson .fg svg{width:auto;height:190px}
+.prev svg{width:auto}
+.cvbox svg.clv .lb,.clv.dark .lb{fill:#fff}
+.go.sol{max-width:320px;margin:6px auto}
+/* 回到橫式 */
+.lesson .fgs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.lesson .fg svg{width:100%;height:auto}
+.big1h .bign{display:flex;align-items:center;justify-content:center;gap:16px}.big1h .bign b{font-size:34px;border:3px solid #3a2a4a;border-radius:14px;padding:0 14px;display:inline-block}
+.big1h .bign small{display:block;font-weight:800;color:#7a6a8a;margin:4px 0}
+.big1h svg.cl{display:block;width:100%;background:#1f3d6e;border-radius:16px}.big1h svg.cl text{fill:#fff}
+.prev svg.cl{width:min(680px,92vw);height:auto}
+.cfree .ctrl{margin-top:8px}
+.hk{width:9.2%}.hk.kA,.hk.kR{width:7.4%}
+/* 長笛 */
+.bgT{background:radial-gradient(ellipse at 50% 30%,#3fae8c 0%,#1f6e58 55%,#123f33 100%)}
+.play.cp{background:#1d5c4a}
+.ctrl{background:linear-gradient(#2b8068,#1d5c4a)}
+.big1h svg.cl{background:#1d5c4a}
+.tcl{transform:rotate(-10deg)}
+.hk{width:7.8%}.hk.kT,.hk.kE,.hk.kC{width:7.4%}
+</style></head><body><div id="app"></div><script>
+const ZYR={"豆豆": ["ㄉㄡˋ", "ㄉㄡˋ"], "到": ["ㄉㄠˋ"], "差一點點": ["ㄔㄚ", "ㄧ", "ㄉㄧㄢˇ", "ㄉㄧㄢˇ"], "長笛是": ["ㄔㄤˊ", "ㄉㄧˊ", "ㄕˋ"], "普通": ["ㄆㄨˇ", "ㄊㄨㄥ"], "倫敦鐵橋": ["ㄌㄨㄣˊ", "ㄉㄨㄣ", "ㄊㄧㄝˇ", "ㄑㄧㄠˊ"], "一支會一直響的豎笛聲": ["ㄧ", "ㄓ", "ㄏㄨㄟˋ", "ㄧˋ", "ㄓˊ", "ㄒㄧㄤˇ", "˙ㄉㄜ", "ㄕㄨˋ", "ㄉㄧˊ", "ㄕㄥ"], "自動吹": ["ㄗˋ", "ㄉㄨㄥˋ", "ㄔㄨㄟ"], "指法圖鑑": ["ㄓˇ", "ㄈㄚˇ", "ㄊㄨˊ", "ㄐㄧㄢˋ"], "第二站": ["ㄉㄧˋ", "ㄦˋ", "ㄓㄢˋ"], "能量條要超過過關線才算過關": ["ㄋㄥˊ", "ㄌㄧㄤˋ", "ㄊㄧㄠˊ", "ㄧㄠˋ", "ㄔㄠ", "ㄍㄨㄛˋ", "ㄍㄨㄛˋ", "ㄍㄨㄢ", "ㄒㄧㄢˋ", "ㄘㄞˊ", "ㄙㄨㄢˋ", "ㄍㄨㄛˋ", "ㄍㄨㄢ"], "重新開始": ["ㄔㄨㄥˊ", "ㄒㄧㄣ", "ㄎㄞ", "ㄕˇ"], "很多連續的": ["ㄏㄣˇ", "ㄉㄨㄛ", "ㄌㄧㄢˊ", "ㄒㄩˋ", "˙ㄉㄜ"], "同一個指法按": ["ㄊㄨㄥˊ", "ㄧ", "˙ㄍㄜ", "ㄓˇ", "ㄈㄚˇ", "ㄢˋ"], "從": ["ㄘㄨㄥˊ"], "伴奏": ["ㄅㄢˋ", "ㄗㄡˋ"], "閃亮銀": ["ㄕㄢˇ", "ㄌㄧㄤˋ", "ㄧㄣˊ"], "按鍵顏色": ["ㄢˋ", "ㄐㄧㄢˋ", "ㄧㄢˊ", "ㄙㄜˋ"], "這個指法低音": ["ㄓㄜˋ", "˙ㄍㄜ", "ㄓˇ", "ㄈㄚˇ", "ㄉㄧ", "ㄧㄣ"], "高音版": ["ㄍㄠ", "ㄧㄣ", "ㄅㄢˇ"], "新解鎖": ["ㄒㄧㄣ", "ㄐㄧㄝˇ", "ㄙㄨㄛˇ"], "最高連擊": ["ㄗㄨㄟˋ", "ㄍㄠ", "ㄌㄧㄢˊ", "ㄐㄧˊ"], "長笛的高音": ["ㄔㄤˊ", "ㄉㄧˊ", "˙ㄉㄜ", "ㄍㄠ", "ㄧㄣ"], "開": ["ㄎㄞ"], "嘴唇縮小一點": ["ㄗㄨㄟˇ", "ㄔㄨㄣˊ", "ㄙㄨㄛ", "ㄒㄧㄠˇ", "ㄧ", "ㄉㄧㄢˇ"], "標出用到的音": ["ㄅㄧㄠ", "ㄔㄨ", "ㄩㄥˋ", "ㄉㄠˋ", "˙ㄉㄜ", "ㄧㄣ"], "只寫音名": ["ㄓˇ", "ㄒㄧㄝˇ", "ㄧㄣ", "ㄇㄧㄥˊ"], "全連擊": ["ㄑㄩㄢˊ", "ㄌㄧㄢˊ", "ㄐㄧˊ"], "橘色是要按住的孔和按鍵": ["ㄐㄩˊ", "ㄙㄜˋ", "ㄕˋ", "ㄧㄠˋ", "ㄢˋ", "ㄓㄨˋ", "˙ㄉㄜ", "ㄎㄨㄥˇ", "ㄏㄢˋ", "ㄢˋ", "ㄐㄧㄢˋ"], "沒有點點的是低音區": ["ㄇㄟˊ", "ㄧㄡˇ", "ㄉㄧㄢˇ", "ㄉㄧㄢˇ", "˙ㄉㄜ", "ㄕˋ", "ㄉㄧ", "ㄧㄣ", "ㄑㄩ"], "和最低的": ["ㄏㄢˋ", "ㄗㄨㄟˋ", "ㄉㄧ", "˙ㄉㄜ"], "月光": ["ㄩㄝˋ", "ㄍㄨㄤ"], "長音吹滿": ["ㄔㄤˊ", "ㄧㄣ", "ㄔㄨㄟ", "ㄇㄢˇ"], "差別只在吹氣": ["ㄔㄚ", "ㄅㄧㄝˊ", "ㄓˇ", "ㄗㄞˋ", "ㄔㄨㄟ", "ㄑㄧˋ"], "愛心": ["ㄞˋ", "ㄒㄧㄣ"], "櫻花粉": ["ㄧㄥ", "ㄏㄨㄚ", "ㄈㄣˇ"], "右手加入": ["ㄧㄡˋ", "ㄕㄡˇ", "ㄐㄧㄚ", "ㄖㄨˋ"], "高音區": ["ㄍㄠ", "ㄧㄣ", "ㄑㄩ"], "演奏": ["ㄧㄢˇ", "ㄗㄡˋ"], "還有": ["ㄏㄞˊ", "ㄧㄡˇ"], "鍵用右手小指按": ["ㄐㄧㄢˋ", "ㄩㄥˋ", "ㄧㄡˋ", "ㄕㄡˇ", "ㄒㄧㄠˇ", "ㄓˇ", "ㄢˋ"], "這個指法吹不出歌裡的音": ["ㄓㄜˋ", "˙ㄍㄜ", "ㄓˇ", "ㄈㄚˇ", "ㄔㄨㄟ", "ㄅㄨˋ", "ㄔㄨ", "ㄍㄜ", "ㄌㄧˇ", "˙ㄉㄜ", "ㄧㄣ"], "法國兒歌": ["ㄈㄚˇ", "ㄍㄨㄛˊ", "ㄦˊ", "ㄍㄜ"], "先過關": ["ㄒㄧㄢ", "ㄍㄨㄛˋ", "ㄍㄨㄢ"], "過關了": ["ㄍㄨㄛˋ", "ㄍㄨㄢ", "˙ㄌㄜ"], "吹出": ["ㄔㄨㄟ", "ㄔㄨ"], "快一點": ["ㄎㄨㄞˋ", "ㄧ", "ㄉㄧㄢˇ"], "長音要一直按住": ["ㄔㄤˊ", "ㄧㄣ", "ㄧㄠˋ", "ㄧˋ", "ㄓˊ", "ㄢˋ", "ㄓㄨˋ"], "頭上頂著音符的圓糰子": ["ㄊㄡˊ", "ㄕㄤˋ", "ㄉㄧㄥˇ", "˙ㄓㄜ", "ㄧㄣ", "ㄈㄨˊ", "˙ㄉㄜ", "ㄩㄢˊ", "ㄊㄨㄢˊ", "˙ㄗ"], "吹滿了": ["ㄔㄨㄟ", "ㄇㄢˇ", "˙ㄌㄜ"], "跟低音指法一樣": ["ㄍㄣ", "ㄉㄧ", "ㄧㄣ", "ㄓˇ", "ㄈㄚˇ", "ㄧ", "ㄧㄤˋ"], "右手": ["ㄧㄡˋ", "ㄕㄡˇ"], "記得小指還是要按": ["ㄐㄧˋ", "˙ㄉㄜ", "ㄒㄧㄠˇ", "ㄓˇ", "ㄏㄞˊ", "ㄕˋ", "ㄧㄠˋ", "ㄢˋ"], "對著平板的麥克風吹氣": ["ㄉㄨㄟˋ", "˙ㄓㄜ", "ㄆㄧㄥˊ", "ㄅㄢˇ", "˙ㄉㄜ", "ㄇㄞˋ", "ㄎㄜˋ", "ㄈㄥ", "ㄔㄨㄟ", "ㄑㄧˋ"], "每個按鍵在": ["ㄇㄟˇ", "˙ㄍㄜ", "ㄢˋ", "ㄐㄧㄢˋ", "ㄗㄞˋ"], "慢慢吹": ["ㄇㄢˋ", "ㄇㄢˋ", "ㄔㄨㄟ"], "連擊": ["ㄌㄧㄢˊ", "ㄐㄧˊ"], "原本的速度": ["ㄩㄢˊ", "ㄅㄣˇ", "˙ㄉㄜ", "ㄙㄨˋ", "ㄉㄨˋ"], "拇指加上左手手指": ["ㄇㄨˇ", "ㄓˇ", "ㄐㄧㄚ", "ㄕㄤˋ", "ㄗㄨㄛˇ", "ㄕㄡˇ", "ㄕㄡˇ", "ㄓˇ"], "快樂頌": ["ㄎㄨㄞˋ", "ㄌㄜˋ", "ㄙㄨㄥˋ"], "長音": ["ㄔㄤˊ", "ㄧㄣ"], "自由吹奏": ["ㄗˋ", "ㄧㄡˊ", "ㄔㄨㄟ", "ㄗㄡˋ"], "換指法就換音高": ["ㄏㄨㄢˋ", "ㄓˇ", "ㄈㄚˇ", "ㄐㄧㄡˋ", "ㄏㄨㄢˋ", "ㄧㄣ", "ㄍㄠ"], "聖者進行曲": ["ㄕㄥˋ", "ㄓㄜˇ", "ㄐㄧㄣˋ", "ㄒㄧㄥˊ", "ㄑㄩˇ"], "家長": ["ㄐㄧㄚ", "ㄔㄤˊ"], "小星星": ["ㄒㄧㄠˇ", "ㄒㄧㄥ", "ㄒㄧㄥ"], "手指按住不用動": ["ㄕㄡˇ", "ㄓˇ", "ㄢˋ", "ㄓㄨˋ", "ㄅㄨˊ", "ㄩㄥˋ", "ㄉㄨㄥˋ"], "手指要一起動": ["ㄕㄡˇ", "ㄓˇ", "ㄧㄠˋ", "ㄧ", "ㄑㄧˇ", "ㄉㄨㄥˋ"], "和低音指法一樣": ["ㄏㄢˋ", "ㄉㄧ", "ㄧㄣ", "ㄓˇ", "ㄈㄚˇ", "ㄧ", "ㄧㄤˋ"], "瑪莉有隻小綿羊": ["ㄇㄚˇ", "ㄌㄧˋ", "ㄧㄡˇ", "ㄓ", "ㄒㄧㄠˇ", "ㄇㄧㄢˊ", "ㄧㄤˊ"], "開始吹長笛": ["ㄎㄞ", "ㄕˇ", "ㄔㄨㄟ", "ㄔㄤˊ", "ㄉㄧˊ"], "休息一下": ["ㄒㄧㄡ", "˙ㄒㄧ", "ㄧ", "ㄒㄧㄚˋ"], "個音全部吹對了": ["˙ㄍㄜ", "ㄧㄣ", "ㄑㄩㄢˊ", "ㄅㄨˋ", "ㄔㄨㄟ", "ㄉㄨㄟˋ", "˙ㄌㄜ"], "左手食指加上右手食指": ["ㄗㄨㄛˇ", "ㄕㄡˇ", "ㄕˊ", "ㄓˇ", "ㄐㄧㄚ", "ㄕㄤˋ", "ㄧㄡˋ", "ㄕㄡˇ", "ㄕˊ", "ㄓˇ"], "這個指法沒有對應的音": ["ㄓㄜˋ", "˙ㄍㄜ", "ㄓˇ", "ㄈㄚˇ", "ㄇㄟˊ", "ㄧㄡˇ", "ㄉㄨㄟˋ", "ㄧㄥ", "˙ㄉㄜ", "ㄧㄣ"], "低音區": ["ㄉㄧ", "ㄧㄣ", "ㄑㄩ"], "過關": ["ㄍㄨㄛˋ", "ㄍㄨㄢ"], "時才放開": ["ㄕˊ", "ㄘㄞˊ", "ㄈㄤˋ", "ㄎㄞ"], "關": ["ㄍㄨㄢ"], "就能打開": ["ㄐㄧㄡˋ", "ㄋㄥˊ", "ㄉㄚˇ", "ㄎㄞ"], "能用的越多": ["ㄋㄥˊ", "ㄩㄥˋ", "˙ㄉㄜ", "ㄩㄝˋ", "ㄉㄨㄛ"], "小蜜蜂": ["ㄒㄧㄠˇ", "ㄇㄧˋ", "ㄈㄥ"], "右小指": ["ㄧㄡˋ", "ㄒㄧㄠˇ", "ㄓˇ"], "高一個八度的": ["ㄍㄠ", "ㄧ", "˙ㄍㄜ", "ㄅㄚ", "ㄉㄨˋ", "˙ㄉㄜ"], "標題": ["ㄅㄧㄠ", "ㄊㄧˊ"], "並一直吹": ["ㄅㄧㄥˋ", "ㄧˋ", "ㄓˊ", "ㄔㄨㄟ"], "金色按鍵": ["ㄐㄧㄣ", "ㄙㄜˋ", "ㄢˋ", "ㄐㄧㄢˋ"], "一個都沒有漏掉": ["ㄧ", "˙ㄍㄜ", "ㄉㄡ", "ㄇㄟˊ", "ㄧㄡˇ", "ㄌㄡˋ", "ㄉㄧㄠˋ"], "要一直按住": ["ㄧㄠˋ", "ㄧˋ", "ㄓˊ", "ㄢˋ", "ㄓㄨˋ"], "吹強一點就好": ["ㄔㄨㄟ", "ㄑㄧㄤˊ", "ㄧ", "ㄉㄧㄢˇ", "ㄐㄧㄡˋ", "ㄏㄠˇ"], "吹氣才有聲音": ["ㄔㄨㄟ", "ㄑㄧˋ", "ㄘㄞˊ", "ㄧㄡˇ", "ㄕㄥ", "ㄧㄣ"], "我的長笛": ["ㄨㄛˇ", "˙ㄉㄜ", "ㄔㄤˊ", "ㄉㄧˊ"], "橘色是要按住的地方": ["ㄐㄩˊ", "ㄙㄜˋ", "ㄕˋ", "ㄧㄠˋ", "ㄢˋ", "ㄓㄨˋ", "˙ㄉㄜ", "ㄉㄧˋ", "˙ㄈㄤ"], "這首歌用到的指法": ["ㄓㄜˋ", "ㄕㄡˇ", "ㄍㄜ", "ㄩㄥˋ", "ㄉㄠˋ", "˙ㄉㄜ", "ㄓˇ", "ㄈㄚˇ"], "長笛控制器": ["ㄔㄤˊ", "ㄉㄧˊ", "ㄎㄨㄥˋ", "ㄓˋ", "ㄑㄧˋ"], "拇指鍵在長笛的背面": ["ㄇㄨˇ", "ㄓˇ", "ㄐㄧㄢˋ", "ㄗㄞˋ", "ㄔㄤˊ", "ㄉㄧˊ", "˙ㄉㄜ", "ㄅㄟˋ", "ㄇㄧㄢˋ"], "第一站": ["ㄉㄧˋ", "ㄧ", "ㄓㄢˋ"], "以後打開": ["ㄧˇ", "ㄏㄡˋ", "ㄉㄚˇ", "ㄎㄞ"], "手指一格一格的移動": ["ㄕㄡˇ", "ㄓˇ", "ㄧ", "ㄍㄜˊ", "ㄧ", "ㄍㄜˊ", "˙ㄉㄜ", "ㄧˊ", "ㄉㄨㄥˋ"], "按吹嘴或空白鍵吹氣": ["ㄢˋ", "ㄔㄨㄟ", "ㄗㄨㄟˇ", "ㄏㄨㄛˋ", "ㄎㄨㄥ", "ㄅㄞˊ", "ㄐㄧㄢˋ", "ㄔㄨㄟ", "ㄑㄧˋ"], "畫面上的位置": ["ㄏㄨㄚˋ", "ㄇㄧㄢˋ", "ㄕㄤˋ", "˙ㄉㄜ", "ㄨㄟˋ", "ㄓˋ"], "用嘴吹": ["ㄩㄥˋ", "ㄗㄨㄟˇ", "ㄔㄨㄟ"], "和高音": ["ㄏㄢˋ", "ㄍㄠ", "ㄧㄣ"], "節奏祭": ["ㄐㄧㄝˊ", "ㄗㄡˋ", "ㄐㄧˋ"], "三個音": ["ㄙㄢ", "˙ㄍㄜ", "ㄧㄣ"], "新紀錄": ["ㄒㄧㄣ", "ㄐㄧˋ", "ㄌㄨˋ"], "沒辦法使用麥克風": ["ㄇㄟˊ", "ㄅㄢˋ", "ㄈㄚˇ", "ㄕˇ", "ㄩㄥˋ", "ㄇㄞˋ", "ㄎㄜˋ", "ㄈㄥ"], "每換一次指法": ["ㄇㄟˇ", "ㄏㄨㄢˋ", "ㄧ", "ㄘˋ", "ㄓˇ", "ㄈㄚˇ"], "鍵": ["ㄐㄧㄢˋ"], "貼紙": ["ㄊㄧㄝ", "ㄓˇ"], "放開左手食指": ["ㄈㄤˋ", "ㄎㄞ", "ㄗㄨㄛˇ", "ㄕㄡˇ", "ㄕˊ", "ㄓˇ"], "全部歌曲都打開了": ["ㄑㄩㄢˊ", "ㄅㄨˋ", "ㄍㄜ", "ㄑㄩˇ", "ㄉㄡ", "ㄉㄚˇ", "ㄎㄞ", "˙ㄌㄜ"], "分": ["ㄈㄣ"], "再試一次": ["ㄗㄞˋ", "ㄕˋ", "ㄧ", "ㄘˋ"], "五線譜": ["ㄨˇ", "ㄒㄧㄢˋ", "ㄆㄨˇ"], "要把左手食指放開": ["ㄧㄠˋ", "ㄅㄚˇ", "ㄗㄨㄛˇ", "ㄕㄡˇ", "ㄕˊ", "ㄓˇ", "ㄈㄤˋ", "ㄎㄞ"], "按住按鍵做出指法": ["ㄢˋ", "ㄓㄨˋ", "ㄢˋ", "ㄐㄧㄢˋ", "ㄗㄨㄛˋ", "ㄔㄨ", "ㄓˇ", "ㄈㄚˇ"], "吹強一點就會變成高音": ["ㄔㄨㄟ", "ㄑㄧㄤˊ", "ㄧ", "ㄉㄧㄢˇ", "ㄐㄧㄡˋ", "ㄏㄨㄟˋ", "ㄅㄧㄢˋ", "ㄔㄥˊ", "ㄍㄠ", "ㄧㄣ"], "中指往下按": ["ㄓㄨㄥ", "ㄓˇ", "ㄨㄤˇ", "ㄒㄧㄚˋ", "ㄢˋ"], "吹強一點": ["ㄔㄨㄟ", "ㄑㄧㄤˊ", "ㄧ", "ㄉㄧㄢˇ"], "要用右手食指": ["ㄧㄠˋ", "ㄩㄥˋ", "ㄧㄡˋ", "ㄕㄡˇ", "ㄕˊ", "ㄓˇ"], "彩虹長笛": ["ㄘㄞˇ", "ㄏㄨㄥˊ", "ㄔㄤˊ", "ㄉㄧˊ"], "長笛造型": ["ㄔㄤˊ", "ㄉㄧˊ", "ㄗㄠˋ", "ㄒㄧㄥˊ"], "念故鄉": ["ㄋㄧㄢˋ", "ㄍㄨˋ", "ㄒㄧㄤ"], "可以按的長笛": ["ㄎㄜˇ", "ㄧˇ", "ㄢˋ", "˙ㄉㄜ", "ㄔㄤˊ", "ㄉㄧˊ"], "新歌": ["ㄒㄧㄣ", "ㄍㄜ"], "直接打開全部歌曲": ["ㄓˊ", "ㄐㄧㄝ", "ㄉㄚˇ", "ㄎㄞ", "ㄑㄩㄢˊ", "ㄅㄨˋ", "ㄍㄜ", "ㄑㄩˇ"], "遊戲裡的音和鋼琴上的音一樣高": ["ㄧㄡˊ", "ㄒㄧˋ", "ㄌㄧˇ", "˙ㄉㄜ", "ㄧㄣ", "ㄏㄢˋ", "ㄍㄤ", "ㄑㄧㄣˊ", "ㄕㄤˋ", "˙ㄉㄜ", "ㄧㄣ", "ㄧ", "ㄧㄤˋ", "ㄍㄠ"], "從高音一路走下來": ["ㄘㄨㄥˊ", "ㄍㄠ", "ㄧㄣ", "ㄧ", "ㄌㄨˋ", "ㄗㄡˇ", "ㄒㄧㄚˋ", "˙ㄌㄞ"], "原創吉祥物": ["ㄩㄢˊ", "ㄔㄨㄤˋ", "ㄐㄧˊ", "ㄒㄧㄤˊ", "ㄨˋ"], "注音": ["ㄓㄨˋ", "ㄧㄣ"], "聲音就跳高了": ["ㄕㄥ", "ㄧㄣ", "ㄐㄧㄡˋ", "ㄊㄧㄠˋ", "ㄍㄠ", "˙ㄌㄜ"], "到最後": ["ㄉㄠˋ", "ㄗㄨㄟˋ", "ㄏㄡˋ"], "按好指法": ["ㄢˋ", "ㄏㄠˇ", "ㄓˇ", "ㄈㄚˇ"], "小花": ["ㄒㄧㄠˇ", "ㄏㄨㄚ"], "只有吹": ["ㄓˇ", "ㄧㄡˇ", "ㄔㄨㄟ"], "你按的是": ["ㄋㄧˇ", "ㄢˋ", "˙ㄉㄜ", "ㄕˋ"], "只要吹強一點": ["ㄓˇ", "ㄧㄠˋ", "ㄔㄨㄟ", "ㄑㄧㄤˊ", "ㄧ", "ㄉㄧㄢˇ"], "閃亮金": ["ㄕㄢˇ", "ㄌㄧㄤˋ", "ㄐㄧㄣ"], "其他手指都按下去": ["ㄑㄧˊ", "ㄊㄚ", "ㄕㄡˇ", "ㄓˇ", "ㄉㄡ", "ㄢˋ", "ㄒㄧㄚˋ", "˙ㄑㄩ"], "聖誕鈴聲": ["ㄕㄥˋ", "ㄉㄢˋ", "ㄌㄧㄥˊ", "ㄕㄥ"], "音符才會繼續": ["ㄧㄣ", "ㄈㄨˊ", "ㄘㄞˊ", "ㄏㄨㄟˋ", "ㄐㄧˋ", "ㄒㄩˋ"], "是最難的曲子": ["ㄕˋ", "ㄗㄨㄟˋ", "ㄋㄢˊ", "˙ㄉㄜ", "ㄑㄩˇ", "˙ㄗ"], "設計長笛": ["ㄕㄜˋ", "ㄐㄧˋ", "ㄔㄤˊ", "ㄉㄧˊ"], "練習完成": ["ㄌㄧㄢˋ", "ㄒㄧˊ", "ㄨㄢˊ", "ㄔㄥˊ"], "只是吹得強一點": ["ㄓˇ", "ㄕˋ", "ㄔㄨㄟ", "˙ㄉㄜ", "ㄑㄧㄤˊ", "ㄧ", "ㄉㄧㄢˇ"], "吹歌拿到的星星越多": ["ㄔㄨㄟ", "ㄍㄜ", "ㄋㄚˊ", "ㄉㄠˋ", "˙ㄉㄜ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄩㄝˋ", "ㄉㄨㄛ"], "對了": ["ㄉㄨㄟˋ", "˙ㄌㄜ"], "關閉": ["ㄍㄨㄢ", "ㄅㄧˋ"], "就會吹出那個音": ["ㄐㄧㄡˋ", "ㄏㄨㄟˋ", "ㄔㄨㄟ", "ㄔㄨ", "ㄋㄚˋ", "˙ㄍㄜ", "ㄧㄣ"], "慢慢來": ["ㄇㄢˋ", "ㄇㄢˋ", "ㄌㄞˊ"], "鋼琴鍵盤圖": ["ㄍㄤ", "ㄑㄧㄣˊ", "ㄐㄧㄢˋ", "ㄆㄢˊ", "ㄊㄨˊ"], "薄荷綠": ["ㄅㄛˋ", "ㄏㄜˊ", "ㄌㄩˋ"], "鍵和": ["ㄐㄧㄢˋ", "ㄏㄢˋ"], "吹強一點是高音": ["ㄔㄨㄟ", "ㄑㄧㄤˊ", "ㄧ", "ㄉㄧㄢˇ", "ㄕˋ", "ㄍㄠ", "ㄧㄣ"], "漏掉": ["ㄌㄡˋ", "ㄉㄧㄠˋ"], "簡單": ["ㄐㄧㄢˇ", "ㄉㄢ"], "熱呼呼麵包": ["ㄖㄜˋ", "ㄏㄨ", "ㄏㄨ", "ㄇㄧㄢˋ", "ㄅㄠ"], "和": ["ㄏㄢˋ"], "小小的指法圖": ["ㄒㄧㄠˇ", "ㄒㄧㄠˇ", "˙ㄉㄜ", "ㄓˇ", "ㄈㄚˇ", "ㄊㄨˊ"], "最高": ["ㄗㄨㄟˋ", "ㄍㄠ"], "手指按對就會響": ["ㄕㄡˇ", "ㄓˇ", "ㄢˋ", "ㄉㄨㄟˋ", "ㄐㄧㄡˋ", "ㄏㄨㄟˋ", "ㄒㄧㄤˇ"], "蝴蝶結": ["ㄏㄨˊ", "ㄉㄧㄝˊ", "ㄐㄧㄝˊ"], "高音": ["ㄍㄠ", "ㄧㄣ"], "五線譜上畫一個音": ["ㄨˇ", "ㄒㄧㄢˋ", "ㄆㄨˇ", "ㄕㄤˋ", "ㄏㄨㄚˋ", "ㄧ", "˙ㄍㄜ", "ㄧㄣ"], "只看五線譜": ["ㄓˇ", "ㄎㄢˋ", "ㄨˇ", "ㄒㄧㄢˋ", "ㄆㄨˇ"], "左手三兄弟": ["ㄗㄨㄛˇ", "ㄕㄡˇ", "ㄙㄢ", "ㄒㄩㄥ", "ㄉㄧˋ"], "珍珠白按鍵": ["ㄓㄣ", "ㄓㄨ", "ㄅㄞˊ", "ㄢˋ", "ㄐㄧㄢˋ"], "高音都一樣": ["ㄍㄠ", "ㄧㄣ", "ㄉㄡ", "ㄧ", "ㄧㄤˋ"], "還有一連串的半拍": ["ㄏㄞˊ", "ㄧㄡˇ", "ㄧ", "ㄌㄧㄢˊ", "ㄔㄨㄢˋ", "˙ㄉㄜ", "ㄅㄢˋ", "ㄆㄞ"], "收集到": ["ㄕㄡ", "ㄐㄧˊ", "ㄉㄠˋ"], "下次試試看普通難度吧": ["ㄒㄧㄚˋ", "ㄘˋ", "ㄕˋ", "˙ㄕ", "ㄎㄢˋ", "ㄆㄨˇ", "ㄊㄨㄥ", "ㄋㄢˊ", "ㄉㄨˋ", "˙ㄅㄚ"], "再玩一次": ["ㄗㄞˋ", "ㄨㄢˊ", "ㄧ", "ㄘˋ"], "只用": ["ㄓˇ", "ㄩㄥˋ"], "聲音": ["ㄕㄥ", "ㄧㄣ"], "張": ["ㄓㄤ"], "右手食指": ["ㄧㄡˋ", "ㄕㄡˇ", "ㄕˊ", "ㄓˇ"], "太早停": ["ㄊㄞˋ", "ㄗㄠˇ", "ㄊㄧㄥˊ"], "第四站": ["ㄉㄧˋ", "ㄙˋ", "ㄓㄢˋ"], "只有長笛": ["ㄓˇ", "ㄧㄡˇ", "ㄔㄤˊ", "ㄉㄧˊ"], "卡農": ["ㄎㄚˇ", "ㄋㄨㄥˊ"], "寫在音符上": ["ㄒㄧㄝˇ", "ㄗㄞˋ", "ㄧㄣ", "ㄈㄨˊ", "ㄕㄤˋ"], "鿿": ["ㄒㄧㄥˋ"], "歌單": ["ㄍㄜ", "ㄉㄢ"], "上面有點點的是高音區": ["ㄕㄤˋ", "ㄇㄧㄢˋ", "ㄧㄡˇ", "ㄉㄧㄢˇ", "ㄉㄧㄢˇ", "˙ㄉㄜ", "ㄕˋ", "ㄍㄠ", "ㄧㄣ", "ㄑㄩ"], "拇指鍵": ["ㄇㄨˇ", "ㄓˇ", "ㄐㄧㄢˋ"], "一次加一根手指": ["ㄧ", "ㄘˋ", "ㄐㄧㄚ", "ㄧ", "ㄍㄣ", "ㄕㄡˇ", "ㄓˇ"], "換來換去": ["ㄏㄨㄢˋ", "ㄌㄞˊ", "ㄏㄨㄢˋ", "ㄑㄩˋ"], "星星": ["ㄒㄧㄥ", "ㄒㄧㄥ"], "音符": ["ㄧㄣ", "ㄈㄨˊ"], "是拇指": ["ㄕˋ", "ㄇㄨˇ", "ㄓˇ"], "首": ["ㄕㄡˇ"], "指法不對": ["ㄓˇ", "ㄈㄚˇ", "ㄅㄨˊ", "ㄉㄨㄟˋ"], "長笛顏色": ["ㄔㄤˊ", "ㄉㄧˊ", "ㄧㄢˊ", "ㄙㄜˋ"], "長笛譜上的音": ["ㄔㄤˊ", "ㄉㄧˊ", "ㄆㄨˇ", "ㄕㄤˋ", "˙ㄉㄜ", "ㄧㄣ"], "休止符的地方手指可以先準備好下一個音": ["ㄒㄧㄡ", "ㄓˇ", "ㄈㄨˊ", "˙ㄉㄜ", "ㄉㄧˋ", "˙ㄈㄤ", "ㄕㄡˇ", "ㄓˇ", "ㄎㄜˇ", "ㄧˇ", "ㄒㄧㄢ", "ㄓㄨㄣˇ", "ㄅㄟˋ", "ㄏㄠˇ", "ㄒㄧㄚˋ", "ㄧ", "˙ㄍㄜ", "ㄧㄣ"], "銀色按鍵": ["ㄧㄣˊ", "ㄙㄜˋ", "ㄢˋ", "ㄐㄧㄢˋ"], "第三站": ["ㄉㄧˋ", "ㄙㄢ", "ㄓㄢˋ"], "完美": ["ㄨㄢˊ", "ㄇㄟˇ"], "彩虹": ["ㄘㄞˇ", "ㄏㄨㄥˊ"], "解鎖": ["ㄐㄧㄝˇ", "ㄙㄨㄛˇ"], "回到歌單": ["ㄏㄨㄟˊ", "ㄉㄠˋ", "ㄍㄜ", "ㄉㄢ"], "聽聽看": ["ㄊㄧㄥ", "ㄊㄧㄥ", "ㄎㄢˋ"], "薰衣草": ["ㄒㄩㄣ", "ㄧ", "ㄘㄠˇ"], "按鈕吹": ["ㄢˋ", "ㄋㄧㄡˇ", "ㄔㄨㄟ"], "麥克風吹氣偵測": ["ㄇㄞˋ", "ㄎㄜˋ", "ㄈㄥ", "ㄔㄨㄟ", "ㄑㄧˋ", "ㄓㄣ", "ㄘㄜˋ"], "右手小指幾乎一直按著": ["ㄧㄡˋ", "ㄕㄡˇ", "ㄒㄧㄠˇ", "ㄓˇ", "ㄐㄧˇ", "ㄏㄨ", "ㄧˋ", "ㄓˊ", "ㄢˋ", "˙ㄓㄜ"], "提示指法": ["ㄊㄧˊ", "ㄕˋ", "ㄓˇ", "ㄈㄚˇ"], "很棒": ["ㄏㄣˇ", "ㄅㄤˋ"], "判定": ["ㄆㄢˋ", "ㄉㄧㄥˋ"], "設計我的長笛": ["ㄕㄜˋ", "ㄐㄧˋ", "ㄨㄛˇ", "˙ㄉㄜ", "ㄔㄤˊ", "ㄉㄧˊ"], "可以吹出高音": ["ㄎㄜˇ", "ㄧˇ", "ㄔㄨㄟ", "ㄔㄨ", "ㄍㄠ", "ㄧㄣ"], "一": ["ㄧ"], "一樣只用": ["ㄧ", "ㄧㄤˋ", "ㄓˇ", "ㄩㄥˋ"], "調樂器": ["ㄉㄧㄠˋ", "ㄩㄝˋ", "ㄑㄧˋ"], "結果": ["ㄐㄧㄝˊ", "ㄍㄨㄛˇ"], "玫瑰金": ["ㄇㄟˊ", "˙ㄍㄨㄟ", "ㄐㄧㄣ"], "高音的": ["ㄍㄠ", "ㄧㄣ", "˙ㄉㄜ"], "指法": ["ㄓˇ", "ㄈㄚˇ"], "氣吹快一點": ["ㄑㄧˋ", "ㄔㄨㄟ", "ㄎㄨㄞˋ", "ㄧ", "ㄉㄧㄢˇ"], "其他手指按住": ["ㄑㄧˊ", "ㄊㄚ", "ㄕㄡˇ", "ㄓˇ", "ㄢˋ", "ㄓㄨˋ"], "顆星就能用": ["ㄎㄜ", "ㄒㄧㄥ", "ㄐㄧㄡˋ", "ㄋㄥˊ", "ㄩㄥˋ"], "用左手大拇指按": ["ㄩㄥˋ", "ㄗㄨㄛˇ", "ㄕㄡˇ", "ㄉㄚˋ", "ㄇㄨˇ", "ㄓˇ", "ㄢˋ"], "改回過關才打開": ["ㄍㄞˇ", "ㄏㄨㄟˊ", "ㄍㄨㄛˋ", "ㄍㄨㄢ", "ㄘㄞˊ", "ㄉㄚˇ", "ㄎㄞ"], "右手小指按住": ["ㄧㄡˋ", "ㄕㄡˇ", "ㄒㄧㄠˇ", "ㄓˇ", "ㄢˋ", "ㄓㄨˋ"], "使用中": ["ㄕˇ", "ㄩㄥˋ", "ㄓㄨㄥ"], "困難": ["ㄎㄨㄣˋ", "ㄋㄢˊ"], "音符上有指法圖": ["ㄧㄣ", "ㄈㄨˊ", "ㄕㄤˋ", "ㄧㄡˇ", "ㄓˇ", "ㄈㄚˇ", "ㄊㄨˊ"], "指法和低音完全一樣": ["ㄓˇ", "ㄈㄚˇ", "ㄏㄢˋ", "ㄉㄧ", "ㄧㄣ", "ㄨㄢˊ", "ㄑㄩㄢˊ", "ㄧ", "ㄧㄤˋ"], "請在瀏覽器允許麥克風": ["ㄑㄧㄥˇ", "ㄗㄞˋ", "ㄌㄧㄡˊ", "ㄌㄢˇ", "ㄑㄧˋ", "ㄩㄣˇ", "ㄒㄩˇ", "ㄇㄞˋ", "ㄎㄜˋ", "ㄈㄥ"], "譜上的音就是吹出來的音": ["ㄆㄨˇ", "ㄕㄤˋ", "˙ㄉㄜ", "ㄧㄣ", "ㄐㄧㄡˋ", "ㄕˋ", "ㄔㄨㄟ", "ㄔㄨ", "ㄌㄞˊ", "˙ㄉㄜ", "ㄧㄣ"], "吹到高音區": ["ㄔㄨㄟ", "ㄉㄠˋ", "ㄍㄠ", "ㄧㄣ", "ㄑㄩ"], "天空藍": ["ㄊㄧㄢ", "ㄎㄨㄥ", "ㄌㄢˊ"], "給小教室和結果用": ["ㄍㄟˇ", "ㄒㄧㄠˇ", "ㄐㄧㄠˋ", "ㄕˋ", "ㄏㄢˋ", "ㄐㄧㄝˊ", "ㄍㄨㄛˇ", "ㄩㄥˋ"], "到高音": ["ㄉㄠˋ", "ㄍㄠ", "ㄧㄣ"], "左手": ["ㄗㄨㄛˇ", "ㄕㄡˇ"], "繼續": ["ㄐㄧˋ", "ㄒㄩˋ"], "右小指低音": ["ㄧㄡˋ", "ㄒㄧㄠˇ", "ㄓˇ", "ㄉㄧ", "ㄧㄣ"], "跳到高音": ["ㄊㄧㄠˋ", "ㄉㄠˋ", "ㄍㄠ", "ㄧㄣ"], "不畫譜號": ["ㄅㄨˋ", "ㄏㄨㄚˋ", "ㄆㄨˇ", "ㄏㄠˋ"], "練習模式": ["ㄌㄧㄢˋ", "ㄒㄧˊ", "ㄇㄛˊ", "ㄕˋ"], "音符會等你按對指法": ["ㄧㄣ", "ㄈㄨˊ", "ㄏㄨㄟˋ", "ㄉㄥˇ", "ㄋㄧˇ", "ㄢˋ", "ㄉㄨㄟˋ", "ㄓˇ", "ㄈㄚˇ"], "像走樓梯": ["ㄒㄧㄤˋ", "ㄗㄡˇ", "ㄌㄡˊ", "ㄊㄧ"], "長耳": ["ㄔㄤˊ", "ㄦˇ"], "一起": ["ㄧ", "ㄑㄧˇ"], "長大": ["ㄓㄤˇ", "ㄉㄚˋ"], "早上": ["ㄗㄠˇ", "ㄕㄤˋ"], "晚上": ["ㄨㄢˇ", "ㄕㄤˋ"], "朋友": ["ㄆㄥˊ", "˙ㄧㄡ"], "媽媽": ["ㄇㄚ", "˙ㄇㄚ"], "妹妹": ["ㄇㄟˋ", "˙ㄇㄟ"], "爸爸": ["ㄅㄚˋ", "˙ㄅㄚ"], "哥哥": ["ㄍㄜ", "˙ㄍㄜ"], "弟弟": ["ㄉㄧˋ", "˙ㄉㄧ"], "衣服": ["ㄧ", "˙ㄈㄨ"], "喜歡": ["ㄒㄧˇ", "˙ㄏㄨㄢ"], "東西": ["ㄉㄨㄥ", "˙ㄒㄧ"], "蘿蔔": ["ㄌㄨㄛˊ", "˙ㄅㄛ"], "眼睛": ["ㄧㄢˇ", "˙ㄐㄧㄥ"], "月亮": ["ㄩㄝˋ", "˙ㄌㄧㄤ"], "漂亮": ["ㄆㄧㄠˋ", "˙ㄌㄧㄤ"], "睡覺": ["ㄕㄨㄟˋ", "ㄐㄧㄠˋ"], "石頭": ["ㄕˊ", "˙ㄊㄡ"], "這個": ["ㄓㄜˋ", "˙ㄍㄜ"], "那個": ["ㄋㄚˋ", "˙ㄍㄜ"], "兩個": ["ㄌㄧㄤˇ", "˙ㄍㄜ"], "這裡": ["ㄓㄜˋ", "˙ㄌㄧ"], "那裡": ["ㄋㄚˋ", "˙ㄌㄧ"], "看看": ["ㄎㄢˋ", "˙ㄎㄢ"], "長頸鹿": ["ㄔㄤˊ", "ㄐㄧㄥˇ", "ㄌㄨˋ"], "名字": ["ㄇㄧㄥˊ", "˙ㄗ"], "耳朵": ["ㄦˇ", "˙ㄉㄨㄛ"], "長耳朵": ["ㄔㄤˊ", "ㄦˇ", "˙ㄉㄨㄛ"], "獲得": ["ㄏㄨㄛˋ", "ㄉㄜˊ"], "長短": ["ㄔㄤˊ", "ㄉㄨㄢˇ"], "最長": ["ㄗㄨㄟˋ", "ㄔㄤˊ"], "比較長": ["ㄅㄧˇ", "ㄐㄧㄠˋ", "ㄔㄤˊ"], "長方形": ["ㄔㄤˊ", "ㄈㄤ", "ㄒㄧㄥˊ"], "多少": ["ㄉㄨㄛ", "ㄕㄠˇ"], "幾個": ["ㄐㄧˇ", "˙ㄍㄜ"], "一個": ["ㄧ", "˙ㄍㄜ"], "數一數": ["ㄕㄨˇ", "ㄧ", "ㄕㄨˇ"], "數數": ["ㄕㄨˇ", "ㄕㄨˋ"], "數到": ["ㄕㄨˇ", "ㄉㄠˋ"], "數來": ["ㄕㄨˇ", "ㄌㄞˊ"], "數字": ["ㄕㄨˋ", "ㄗˋ"], "一個數": ["ㄧ", "ㄍㄜˋ", "ㄕㄨˋ"], "個數": ["ㄍㄜˋ", "ㄕㄨˋ"], "旋轉": ["ㄒㄩㄢˊ", "ㄓㄨㄢˇ"], "旋轉力": ["ㄒㄩㄢˊ", "ㄓㄨㄢˇ", "ㄌㄧˋ"], "陀螺": ["ㄊㄨㄛˊ", "ㄌㄨㄛˊ"], "重心": ["ㄓㄨㄥˋ", "ㄒㄧㄣ"], "發射": ["ㄈㄚ", "ㄕㄜˋ"], "還剩": ["ㄏㄞˊ", "ㄕㄥˋ"], "得到": ["ㄉㄜˊ", "ㄉㄠˋ"], "答對": ["ㄉㄚˊ", "ㄉㄨㄟˋ"], "答錯": ["ㄉㄚˊ", "ㄘㄨㄛˋ"], "一樣": ["ㄧ", "ㄧㄤˋ"], "一樣多": ["ㄧ", "ㄧㄤˋ", "ㄉㄨㄛ"], "一共": ["ㄧ", "ㄍㄨㄥˋ"], "一下": ["ㄧ", "ㄒㄧㄚˋ"], "一端": ["ㄧ", "ㄉㄨㄢ"], "一捆": ["ㄧ", "ㄎㄨㄣˇ"], "一枝": ["ㄧ", "ㄓ"], "一本": ["ㄧ", "ㄅㄣˇ"], "一座": ["ㄧ", "ㄗㄨㄛˋ"], "一種": ["ㄧ", "ㄓㄨㄥˇ"], "一件": ["ㄧ", "ㄐㄧㄢˋ"], "一位": ["ㄧ", "ㄨㄟˋ"], "一場": ["ㄧ", "ㄔㄤˇ"], "一題": ["ㄧ", "ㄊㄧˊ"], "一次": ["ㄧ", "ㄘˋ"], "一點": ["ㄧ", "ㄉㄧㄢˇ"], "第一": ["ㄉㄧˋ", "ㄧ"], "中午": ["ㄓㄨㄥ", "ㄨˇ"], "晚餐": ["ㄨㄢˇ", "ㄘㄢ"], "冠軍": ["ㄍㄨㄢˋ", "ㄐㄩㄣ"], "正式": ["ㄓㄥˋ", "ㄕˋ"], "厲害": ["ㄌㄧˋ", "ㄏㄞˋ"], "好厲害": ["ㄏㄠˇ", "ㄌㄧˋ", "ㄏㄞˋ"], "撐住": ["ㄔㄥ", "ㄓㄨˋ"], "時間": ["ㄕˊ", "ㄐㄧㄢ"], "什麼": ["ㄕㄣˊ", "˙ㄇㄜ"], "怎麼": ["ㄗㄣˇ", "˙ㄇㄜ"], "盤子": ["ㄆㄢˊ", "˙ㄗ"], "兔子": ["ㄊㄨˋ", "˙ㄗ"], "帥氣": ["ㄕㄨㄞˋ", "ㄑㄧˋ"], "合起來": ["ㄏㄜˊ", "ㄑㄧˇ", "˙ㄌㄞ"], "起來": ["ㄑㄧˇ", "ㄌㄞˊ"], "星光": ["ㄒㄧㄥ", "ㄍㄨㄤ"], "葉子": ["ㄧㄝˋ", "˙ㄗ"], "泡泡": ["ㄆㄠˋ", "ㄆㄠˋ"], "軸心": ["ㄓㄡˊ", "ㄒㄧㄣ"], "鑽頭": ["ㄗㄨㄢˋ", "ㄊㄡˊ"], "圓頭": ["ㄩㄢˊ", "ㄊㄡˊ"], "尖頭": ["ㄐㄧㄢ", "ㄊㄡˊ"], "平頭": ["ㄆㄧㄥˊ", "ㄊㄡˊ"], "積木": ["ㄐㄧ", "ㄇㄨˋ"], "幻影": ["ㄏㄨㄢˋ", "ㄧㄥˇ"], "最終": ["ㄗㄨㄟˋ", "ㄓㄨㄥ"], "對決": ["ㄉㄨㄟˋ", "ㄐㄩㄝˊ"], "熱身": ["ㄖㄜˋ", "ㄕㄣ"], "圖鑑": ["ㄊㄨˊ", "ㄐㄧㄢˋ"], "徽章": ["ㄏㄨㄟ", "ㄓㄤ"], "工坊": ["ㄍㄨㄥ", "ㄈㄤ"], "零件": ["ㄌㄧㄥˊ", "ㄐㄧㄢˋ"], "應該": ["ㄧㄥ", "ㄍㄞ"], "放學": ["ㄈㄤˋ", "ㄒㄩㄝˊ"], "上學": ["ㄕㄤˋ", "ㄒㄩㄝˊ"], "學校": ["ㄒㄩㄝˊ", "ㄒㄧㄠˋ"], "教到": ["ㄐㄧㄠ", "ㄉㄠˋ"], "打開": ["ㄉㄚˇ", "ㄎㄞ"], "猛爪": ["ㄇㄥˇ", "ㄓㄠˇ"], "旋風": ["ㄒㄩㄢˋ", "ㄈㄥ"], "旋風刃": ["ㄒㄩㄢˋ", "ㄈㄥ", "ㄖㄣˋ"], "數數旋風": ["ㄕㄨˇ", "ㄕㄨˋ", "ㄒㄩㄢˋ", "ㄈㄥ"], "長短尺刃": ["ㄔㄤˊ", "ㄉㄨㄢˇ", "ㄔˇ", "ㄖㄣˋ"], "排排隊長": ["ㄆㄞˊ", "ㄆㄞˊ", "ㄉㄨㄟˋ", "ㄓㄤˇ"], "隊長": ["ㄉㄨㄟˋ", "ㄓㄤˇ"], "方塊": ["ㄈㄤ", "ㄎㄨㄞˋ"], "鐵壁": ["ㄊㄧㄝˇ", "ㄅㄧˋ"], "冰刃": ["ㄅㄧㄥ", "ㄖㄣˋ"], "閃電": ["ㄕㄢˇ", "ㄉㄧㄢˋ"], "黑洞": ["ㄏㄟ", "ㄉㄨㄥˋ"], "魔王": ["ㄇㄛˊ", "ㄨㄤˊ"], "公平": ["ㄍㄨㄥ", "ㄆㄧㄥˊ"], "滾動": ["ㄍㄨㄣˇ", "ㄉㄨㄥˋ"], "命中": ["ㄇㄧㄥˋ", "ㄓㄨㄥˋ"], "差不多": ["ㄔㄚ", "˙ㄅㄨ", "ㄉㄨㄛ"], "不一樣": ["ㄅㄨˋ", "ㄧ", "ㄧㄤˋ"], "不會": ["ㄅㄨˊ", "ㄏㄨㄟˋ"], "不是": ["ㄅㄨˊ", "ㄕˋ"], "不要": ["ㄅㄨˊ", "ㄧㄠˋ"], "沒有": ["ㄇㄟˊ", "ㄧㄡˇ"], "隨便": ["ㄙㄨㄟˊ", "ㄅㄧㄢˋ"], "塗色": ["ㄊㄨˊ", "ㄙㄜˋ"], "顏色": ["ㄧㄢˊ", "ㄙㄜˋ"], "紅色": ["ㄏㄨㄥˊ", "ㄙㄜˋ"], "藍色": ["ㄌㄢˊ", "ㄙㄜˋ"], "綠色": ["ㄌㄩˋ", "ㄙㄜˋ"], "黃色": ["ㄏㄨㄤˊ", "ㄙㄜˋ"], "素色": ["ㄙㄨˋ", "ㄙㄜˋ"], "小豬": ["ㄒㄧㄠˇ", "ㄓㄨ"], "老鼠": ["ㄌㄠˇ", "ㄕㄨˇ"], "青蛙": ["ㄑㄧㄥ", "ㄨㄚ"], "適合": ["ㄕˋ", "ㄏㄜˊ"], "比較": ["ㄅㄧˇ", "ㄐㄧㄠˋ"], "小時": ["ㄒㄧㄠˇ", "ㄕˊ"], "幾點": ["ㄐㄧˇ", "ㄉㄧㄢˇ"], "點半": ["ㄉㄧㄢˇ", "ㄅㄢˋ"], "刷牙": ["ㄕㄨㄚ", "ㄧㄚˊ"], "洗臉": ["ㄒㄧˇ", "ㄌㄧㄢˇ"], "迴紋針長": ["ㄏㄨㄟˊ", "ㄨㄣˊ", "ㄓㄣ", "ㄔㄤˊ"], "一樣長": ["ㄧ", "ㄧㄤˋ", "ㄔㄤˊ"], "筆長": ["ㄅㄧˇ", "ㄔㄤˊ"], "長條": ["ㄔㄤˊ", "ㄊㄧㄠˊ"], "擦長": ["ㄘㄚ", "ㄔㄤˊ"], "將軍": ["ㄐㄧㄤ", "ㄐㄩㄣ"], "賽區": ["ㄙㄞˋ", "ㄑㄩ"], "晉級賽": ["ㄐㄧㄣˋ", "ㄐㄧˊ", "ㄙㄞˋ"], "繩長": ["ㄕㄥˊ", "ㄔㄤˊ"], "長度": ["ㄔㄤˊ", "ㄉㄨˋ"], "丟中": ["ㄉㄧㄡ", "ㄓㄨㄥˋ"], "數起": ["ㄕㄨˇ", "ㄑㄧˇ"], "倒著數": ["ㄉㄠˋ", "˙ㄓㄜ", "ㄕㄨˇ"], "長針": ["ㄔㄤˊ", "ㄓㄣ"], "數過": ["ㄕㄨˇ", "ㄍㄨㄛˋ"], "再數": ["ㄗㄞˋ", "ㄕㄨˇ"], "一數": ["ㄧ", "ㄕㄨˇ"], "往後數": ["ㄨㄤˇ", "ㄏㄡˋ", "ㄕㄨˇ"], "開始數": ["ㄎㄞ", "ㄕˇ", "ㄕㄨˇ"], "數學": ["ㄕㄨˋ", "ㄒㄩㄝˊ"], "數量": ["ㄕㄨˋ", "ㄌㄧㄤˋ"], "棉花糖數數島": ["ㄇㄧㄢˊ", "ㄏㄨㄚ", "ㄊㄤˊ", "ㄕㄨˇ", "ㄕㄨˋ", "ㄉㄠˇ"], "答題": ["ㄉㄚˊ", "ㄊㄧˊ"], "空格": ["ㄎㄨㄥˋ", "ㄍㄜˊ"], "迷霧格子": ["ㄇㄧˊ", "ㄨˋ", "ㄍㄜˊ", "˙ㄗ"], "格子": ["ㄍㄜˊ", "˙ㄗ"], "還能": ["ㄏㄞˊ", "ㄋㄥˊ"], "還可以": ["ㄏㄞˊ", "ㄎㄜˇ", "ㄧˇ"], "還要": ["ㄏㄞˊ", "ㄧㄠˋ"], "還沒": ["ㄏㄞˊ", "ㄇㄟˊ"], "重新": ["ㄔㄨㄥˊ", "ㄒㄧㄣ"], "短針": ["ㄉㄨㄢˇ", "ㄓㄣ"], "分成": ["ㄈㄣ", "ㄔㄥˊ"], "一頭": ["ㄧ", "ㄊㄡˊ"], "另一頭": ["ㄌㄧㄥˋ", "ㄧ", "ㄊㄡˊ"], "彩虹球": ["ㄘㄞˇ", "ㄏㄨㄥˊ", "ㄑㄧㄡˊ"], "條紋": ["ㄊㄧㄠˊ", "ㄨㄣˊ"], "一整排": ["ㄧ", "ㄓㄥˇ", "ㄆㄞˊ"], "一整橫排": ["ㄧ", "ㄓㄥˇ", "ㄏㄥˊ", "ㄆㄞˊ"], "橫排": ["ㄏㄥˊ", "ㄆㄞˊ"], "夥伴": ["ㄏㄨㄛˇ", "ㄅㄢˋ"], "步數": ["ㄅㄨˋ", "ㄕㄨˋ"], "次數": ["ㄘˋ", "ㄕㄨˋ"], "見習": ["ㄐㄧㄢˋ", "ㄒㄧˊ"], "進階": ["ㄐㄧㄣˋ", "ㄐㄧㄝ"], "大師": ["ㄉㄚˋ", "ㄕ"], "炸彈": ["ㄓㄚˋ", "ㄉㄢˋ"], "發光": ["ㄈㄚ", "ㄍㄨㄤ"], "背包": ["ㄅㄟ", "ㄅㄠ"], "鈴鐺": ["ㄌㄧㄥˊ", "˙ㄉㄤ"], "小鈴鐺": ["ㄒㄧㄠˇ", "ㄌㄧㄥˊ", "ㄉㄤ"], "正方形": ["ㄓㄥˋ", "ㄈㄤ", "ㄒㄧㄥˊ"], "第幾個": ["ㄉㄧˋ", "ㄐㄧˇ", "˙ㄍㄜ"], "有幾個": ["ㄧㄡˇ", "ㄐㄧˇ", "˙ㄍㄜ"], "哪一個": ["ㄋㄚˇ", "ㄧ", "˙ㄍㄜ"], "軟萌": ["ㄖㄨㄢˇ", "ㄇㄥˊ"], "吃東西": ["ㄔ", "ㄉㄨㄥ", "˙ㄒㄧ"], "時候": ["ㄕˊ", "˙ㄏㄡ"], "地方": ["ㄉㄧˋ", "˙ㄈㄤ"], "差多少": ["ㄔㄚ", "ㄉㄨㄛ", "ㄕㄠˇ"], "背面": ["ㄅㄟˋ", "ㄇㄧㄢˋ"], "彈對": ["ㄊㄢˊ", "ㄉㄨㄟˋ"], "按對": ["ㄢˋ", "ㄉㄨㄟˋ"], "音樂": ["ㄧㄣ", "ㄩㄝˋ"], "音樂盒": ["ㄧㄣ", "ㄩㄝˋ", "ㄏㄜˊ"], "樂器": ["ㄩㄝˋ", "ㄑㄧˋ"], "樂譜": ["ㄩㄝˋ", "ㄆㄨˇ"], "快樂": ["ㄎㄨㄞˋ", "ㄌㄜˋ"], "琴鍵": ["ㄑㄧㄣˊ", "ㄐㄧㄢˋ"], "按鍵": ["ㄢˋ", "ㄐㄧㄢˋ"], "換音鍵": ["ㄏㄨㄢˋ", "ㄧㄣ", "ㄐㄧㄢˋ"], "節奏": ["ㄐㄧㄝˊ", "ㄗㄡˋ"], "豎笛": ["ㄕㄨˋ", "ㄉㄧˊ"], "小號": ["ㄒㄧㄠˇ", "ㄏㄠˋ"], "吹得": ["ㄔㄨㄟ", "˙ㄉㄜ"], "得緊": ["˙ㄉㄜ", "ㄐㄧㄣˇ"], "延長": ["ㄧㄢˊ", "ㄔㄤˊ"], "划船歌": ["ㄏㄨㄚˊ", "ㄔㄨㄢˊ", "ㄍㄜ"], "王老先生有塊地": ["ㄨㄤˊ", "ㄌㄠˇ", "ㄒㄧㄢ", "˙ㄕㄥ", "ㄧㄡˇ", "ㄎㄨㄞˋ", "ㄉㄧˋ"], "壓軸曲": ["ㄧㄚ", "ㄓㄡˋ", "ㄑㄩˇ"], "一首": ["ㄧ", "ㄕㄡˇ"], "首歌": ["ㄕㄡˇ", "ㄍㄜ"], "這首歌": ["ㄓㄜˋ", "ㄕㄡˇ", "ㄍㄜ"], "嗡嗡": ["ㄨㄥ", "ㄨㄥ"], "一挨著": ["ㄧ", "ㄞ", "˙ㄓㄜ"], "挨著": ["ㄞ", "˙ㄓㄜ"], "拇指": ["ㄇㄨˇ", "ㄓˇ"], "都不按": ["ㄉㄡ", "ㄅㄨˋ", "ㄢˋ"], "過關線": ["ㄍㄨㄛˋ", "ㄍㄨㄢ", "ㄒㄧㄢˋ"], "能量條": ["ㄋㄥˊ", "ㄌㄧㄤˋ", "ㄊㄧㄠˊ"], "紀錄": ["ㄐㄧˋ", "ㄌㄨˋ"], "音色": ["ㄧㄣ", "ㄙㄜˋ"], "造型": ["ㄗㄠˋ", "ㄒㄧㄥˊ"], "試聽": ["ㄕˋ", "ㄊㄧㄥ"], "教室": ["ㄐㄧㄠˋ", "ㄕˋ"], "小教室": ["ㄒㄧㄠˇ", "ㄐㄧㄠˋ", "ㄕˋ"], "和弦": ["ㄏㄜˊ", "ㄒㄧㄢˊ"], "個音": ["˙ㄍㄜ", "ㄧㄣ"], "四個音": ["ㄙˋ", "˙ㄍㄜ", "ㄧㄣ"], "越高": ["ㄩㄝˋ", "ㄍㄠ"], "短短": ["ㄉㄨㄢˇ", "ㄉㄨㄢˇ"], "一條": ["ㄧ", "ㄊㄧㄠˊ"], "多畫": ["ㄉㄨㄛ", "ㄏㄨㄚˋ"], "還差": ["ㄏㄞˊ", "ㄔㄚ"], "收集": ["ㄕㄡ", "ㄐㄧˊ"], "顆星": ["ㄎㄜ", "ㄒㄧㄥ"], "回到": ["ㄏㄨㄟˊ", "ㄉㄠˋ"], "休息": ["ㄒㄧㄡ", "˙ㄒㄧ"], "準備": ["ㄓㄨㄣˇ", "ㄅㄟˋ"], "提示": ["ㄊㄧˊ", "ㄕˋ"], "速度": ["ㄙㄨˋ", "ㄉㄨˋ"], "原本": ["ㄩㄢˊ", "ㄅㄣˇ"], "停下來": ["ㄊㄧㄥˊ", "ㄒㄧㄚˋ", "˙ㄌㄞ"], "得分": ["ㄉㄜˊ", "ㄈㄣ"], "貓咪": ["ㄇㄠ", "ㄇㄧ"], "鐵琴": ["ㄊㄧㄝˇ", "ㄑㄧㄣˊ"], "鋼琴": ["ㄍㄤ", "ㄑㄧㄣˊ"], "糖果": ["ㄊㄤˊ", "ㄍㄨㄛˇ"], "星空": ["ㄒㄧㄥ", "ㄎㄨㄥ"], "森林": ["ㄙㄣ", "ㄌㄧㄣˊ"], "海洋": ["ㄏㄞˇ", "ㄧㄤˊ"], "合唱": ["ㄏㄜˊ", "ㄔㄤˋ"], "寫的": ["ㄒㄧㄝˇ", "˙ㄉㄜ"], "音名": ["ㄧㄣ", "ㄇㄧㄥˊ"], "課本": ["ㄎㄜˋ", "ㄅㄣˇ"], "嘴巴": ["ㄗㄨㄟˇ", "˙ㄅㄚ"], "跳到": ["ㄊㄧㄠˋ", "ㄉㄠˋ"], "走下來": ["ㄗㄡˇ", "ㄒㄧㄚˋ", "˙ㄌㄞ"], "拍子": ["ㄆㄞ", "˙ㄗ"], "半拍": ["ㄅㄢˋ", "ㄆㄞ"], "一拍半": ["ㄧ", "ㄆㄞ", "ㄅㄢˋ"], "低音": ["ㄉㄧ", "ㄧㄣ"], "划回來": ["ㄏㄨㄚˊ", "ㄏㄨㄟˊ", "˙ㄌㄞ"], "連續": ["ㄌㄧㄢˊ", "ㄒㄩˋ"], "手指": ["ㄕㄡˇ", "ㄓˇ"], "大部分": ["ㄉㄚˋ", "ㄅㄨˋ", "ㄈㄣˋ"], "挑戰": ["ㄊㄧㄠ", "ㄓㄢˋ"], "第一次": ["ㄉㄧˋ", "ㄧ", "ㄘˋ"], "最適合": ["ㄗㄨㄟˋ", "ㄕˋ", "ㄏㄜˊ"], "試試看": ["ㄕˋ", "˙ㄕ", "ㄎㄢˋ"], "難度": ["ㄋㄢˊ", "ㄉㄨˋ"], "練習": ["ㄌㄧㄢˋ", "ㄒㄧˊ"], "模式": ["ㄇㄛˊ", "ㄕˋ"], "再試": ["ㄗㄞˋ", "ㄕˋ"], "選這個": ["ㄒㄩㄢˇ", "ㄓㄜˋ", "˙ㄍㄜ"], "發出": ["ㄈㄚ", "ㄔㄨ"], "按法": ["ㄢˋ", "ㄈㄚˇ"], "按下去": ["ㄢˋ", "ㄒㄧㄚˋ", "˙ㄑㄩ"], "按下": ["ㄢˋ", "ㄒㄧㄚˋ"], "按一下": ["ㄢˋ", "ㄧ", "ㄒㄧㄚˋ"], "按住": ["ㄢˋ", "ㄓㄨˋ"], "塗上": ["ㄊㄨˊ", "ㄕㄤˋ"], "橘色": ["ㄐㄩˊ", "ㄙㄜˋ"], "掉到": ["ㄉㄧㄠˋ", "ㄉㄠˋ"], "哪一種": ["ㄋㄚˇ", "ㄧ", "ㄓㄨㄥˇ"], "全部": ["ㄑㄩㄢˊ", "ㄅㄨˋ"], "用到": ["ㄩㄥˋ", "ㄉㄠˋ"], "不同": ["ㄅㄨˋ", "ㄊㄨㄥˊ"], "不用": ["ㄅㄨˊ", "ㄩㄥˋ"], "變成": ["ㄅㄧㄢˋ", "ㄔㄥˊ"], "下次": ["ㄒㄧㄚˋ", "ㄘˋ"], "長笛": ["ㄔㄤˊ", "ㄉㄧˊ"], "吹強": ["ㄔㄨㄟ", "ㄑㄧㄤˊ"], "珍珠白": ["ㄓㄣ", "ㄓㄨ", "ㄅㄞˊ"], "三兄弟": ["ㄙㄢ", "ㄒㄩㄥ", "ㄉㄧˋ"], "吹奏": ["ㄔㄨㄟ", "ㄗㄡˋ"], "吹氣": ["ㄔㄨㄟ", "ㄑㄧˋ"], "換音區": ["ㄏㄨㄢˋ", "ㄧㄣ", "ㄑㄩ"], "吹嘴": ["ㄔㄨㄟ", "ㄗㄨㄟˇ"], "麥克風": ["ㄇㄞˋ", "ㄎㄜˋ", "ㄈㄥ"], "吹滿": ["ㄔㄨㄟ", "ㄇㄢˇ"], "按好": ["ㄢˋ", "ㄏㄠˇ"], "蓋住": ["ㄍㄞˋ", "ㄓㄨˋ"], "蓋緊": ["ㄍㄞˋ", "ㄐㄧㄣˇ"], "漏氣": ["ㄌㄡˋ", "ㄑㄧˋ"], "食指": ["ㄕˊ", "ㄓˇ"], "小指": ["ㄒㄧㄠˇ", "ㄓˇ"], "大拇指": ["ㄉㄚˋ", "ㄇㄨˇ", "ㄓˇ"], "空的": ["ㄎㄨㄥ", "˙ㄉㄜ"], "舌頭": ["ㄕㄜˊ", "˙ㄊㄡ"], "靈活": ["ㄌㄧㄥˊ", "ㄏㄨㄛˊ"], "低低的": ["ㄉㄧ", "ㄉㄧ", "˙ㄉㄜ"], "穩穩的": ["ㄨㄣˇ", "ㄨㄣˇ", "˙ㄉㄜ"], "樓梯": ["ㄌㄡˊ", "ㄊㄧ"], "黑檀木": ["ㄏㄟ", "ㄊㄢˊ", "ㄇㄨˋ"], "紅木": ["ㄏㄨㄥˊ", "ㄇㄨˋ"], "冰晶": ["ㄅㄧㄥ", "ㄐㄧㄥ"], "一連串": ["ㄧ", "ㄌㄧㄢˊ", "ㄔㄨㄢˋ"], "跟著": ["ㄍㄣ", "˙ㄓㄜ"], "跳高": ["ㄊㄧㄠˋ", "ㄍㄠ"]},ZYC={"到": "ㄉㄠˋ", "瑪": "ㄇㄚˇ", "早": "ㄗㄠˇ", "地": "ㄉㄧˋ", "支": "ㄓ", "從": "ㄘㄨㄥˊ", "本": "ㄅㄣˇ", "跟": "ㄍㄣ", "通": "ㄊㄨㄥ", "祭": "ㄐㄧˋ", "制": "ㄓˋ", "櫻": "ㄧㄥ", "同": "ㄊㄨㄥˊ", "次": "ㄘˋ", "教": "ㄐㄧㄠˋ", "珠": "ㄓㄨ", "聲": "ㄕㄥ", "曲": "ㄑㄩ", "測": "ㄘㄜˋ", "快": "ㄎㄨㄞˋ", "氣": "ㄑㄧˋ", "熱": "ㄖㄜˋ", "結": "ㄐㄧㄝˊ", "豎": "ㄕㄨˋ", "錄": "ㄌㄨˋ", "應": "ㄧㄥ", "故": "ㄍㄨˋ", "國": "ㄍㄨㄛˊ", "天": "ㄊㄧㄢ", "別": "ㄅㄧㄝˊ", "低": "ㄉㄧ", "跳": "ㄊㄧㄠˋ", "點": "ㄉㄧㄢˇ", "呼": "ㄏㄨ", "家": "ㄐㄧㄚ", "包": "ㄅㄠ", "格": "ㄍㄜˊ", "試": "ㄕˋ", "算": "ㄙㄨㄢˋ", "吉": "ㄐㄧˊ", "伴": "ㄅㄢˋ", "五": "ㄨˇ", "鈴": "ㄌㄧㄥˊ", "圓": "ㄩㄢˊ", "或": "ㄏㄨㄛˋ", "式": "ㄕˋ", "關": "ㄍㄨㄢ", "注": "ㄓㄨˋ", "解": "ㄐㄧㄝˇ", "鐵": "ㄊㄧㄝˇ", "定": "ㄉㄧㄥˋ", "頂": "ㄉㄧㄥˇ", "速": "ㄙㄨˋ", "名": "ㄇㄧㄥˊ", "改": "ㄍㄞˇ", "越": "ㄩㄝˋ", "食": "ㄕˊ", "把": "ㄅㄚˇ", "蜂": "ㄈㄥ", "提": "ㄊㄧˊ", "示": "ㄕˋ", "個": "˙ㄍㄜ", "息": "ㄒㄧ", "節": "ㄐㄧㄝˊ", "顏": "ㄧㄢˊ", "型": "ㄒㄧㄥˊ", "兄": "ㄒㄩㄥ", "棒": "ㄅㄤˋ", "來": "ㄌㄞˊ", "頭": "ㄊㄡˊ", "頌": "ㄙㄨㄥˋ", "簡": "ㄐㄧㄢˇ", "允": "ㄩㄣˇ", "判": "ㄆㄢˋ", "偵": "ㄓㄣ", "琴": "ㄑㄧㄣˊ", "嘴": "ㄗㄨㄟˇ", "鋼": "ㄍㄤ", "蜜": "ㄇㄧˋ", "法": "ㄈㄚˇ", "祥": "ㄒㄧㄤˊ", "根": "ㄍㄣ", "原": "ㄩㄢˊ", "吹": "ㄔㄨㄟ", "創": "ㄔㄨㄤˋ", "去": "ㄑㄩˋ", "者": "ㄓㄜˇ", "請": "ㄑㄧㄥˇ", "鑑": "ㄐㄧㄢˋ", "金": "ㄐㄧㄣ", "貼": "ㄊㄧㄝ", "重": "ㄓㄨㄥˋ", "指": "ㄓˇ", "控": "ㄎㄨㄥˋ", "瑰": "ㄍㄨㄟ", "串": "ㄔㄨㄢˋ", "以": "ㄧˇ", "卡": "ㄎㄚˇ", "等": "ㄉㄥˇ", "住": "ㄓㄨˋ", "得": "˙ㄉㄜ", "裡": "ㄌㄧˇ", "辦": "ㄅㄢˋ", "再": "ㄗㄞˋ", "八": "ㄅㄚ", "上": "ㄕㄤˋ", "瀏": "ㄌㄧㄡˊ", "綿": "ㄇㄧㄢˊ", "習": "ㄒㄧˊ", "吧": "˙ㄅㄚ", "橘": "ㄐㄩˊ", "背": "ㄅㄟˋ", "小": "ㄒㄧㄠˇ", "誕": "ㄉㄢˋ", "換": "ㄏㄨㄢˋ", "按": "ㄢˋ", "準": "ㄓㄨㄣˇ", "樂": "ㄩㄝˋ", "漏": "ㄌㄡˋ", "花": "ㄏㄨㄚ", "倫": "ㄌㄨㄣˊ", "紀": "ㄐㄧˋ", "唇": "ㄔㄨㄣˊ", "色": "ㄙㄜˋ", "六": "ㄌㄧㄡˋ", "走": "ㄗㄡˇ", "農": "ㄋㄨㄥˊ", "掉": "ㄉㄧㄠˋ", "虹": "ㄏㄨㄥˊ", "兒": "ㄦˊ", "用": "ㄩㄥˋ", "長": "ㄔㄤˊ", "移": "ㄧˊ", "設": "ㄕㄜˋ", "克": "ㄎㄜˋ", "拍": "ㄆㄞ", "量": "ㄌㄧㄤˋ", "太": "ㄊㄞˋ", "沒": "ㄇㄟˊ", "半": "ㄅㄢˋ", "羊": "ㄧㄤˊ", "完": "ㄨㄢˊ", "成": "ㄔㄥˊ", "往": "ㄨㄤˇ", "行": "ㄒㄧㄥˊ", "藍": "ㄌㄢˊ", "蝶": "ㄉㄧㄝˊ", "梯": "ㄊㄧ", "衣": "ㄧ", "第": "ㄉㄧˋ", "給": "ㄍㄟˇ", "時": "ㄕˊ", "一": "ㄧ", "蝴": "ㄏㄨˊ", "會": "ㄏㄨㄟˋ", "玫": "ㄇㄟˊ", "高": "ㄍㄠ", "符": "ㄈㄨˊ", "使": "ㄕˇ", "看": "ㄎㄢˋ", "麥": "ㄇㄞˋ", "每": "ㄇㄟˇ", "糰": "ㄊㄨㄢˊ", "愛": "ㄞˋ", "閉": "ㄅㄧˋ", "十": "ㄕˊ", "記": "ㄐㄧˋ", "橋": "ㄑㄧㄠˊ", "先": "ㄒㄧㄢ", "圖": "ㄊㄨˊ", "單": "ㄉㄢ", "三": "ㄙㄢ", "遊": "ㄧㄡˊ", "綠": "ㄌㄩˋ", "歌": "ㄍㄜ", "止": "ㄓˇ", "敦": "ㄉㄨㄣ", "直": "ㄓˊ", "這": "ㄓㄜˋ", "普": "ㄆㄨˇ", "對": "ㄉㄨㄟˋ", "奏": "ㄗㄡˋ", "二": "ㄦˋ", "莉": "ㄌㄧˋ", "條": "ㄊㄧㄠˊ", "開": "ㄎㄞ", "乎": "ㄏㄨ", "停": "ㄊㄧㄥˊ", "是": "ㄕˋ", "續": "ㄒㄩˋ", "美": "ㄇㄟˇ", "了": "˙ㄌㄜ", "著": "˙ㄓㄜ", "方": "ㄈㄤ", "隻": "ㄓ", "難": "ㄋㄢˊ", "樣": "ㄧㄤˋ", "收": "ㄕㄡ", "多": "ㄉㄨㄛ", "大": "ㄉㄚˋ", "休": "ㄒㄧㄡ", "號": "ㄏㄠˋ", "只": "ㄓˇ", "集": "ㄐㄧˊ", "位": "ㄨㄟˋ", "板": "ㄅㄢˇ", "慢": "ㄇㄢˋ", "練": "ㄌㄧㄢˋ", "子": "˙ㄗ", "都": "ㄉㄡ", "鎖": "ㄙㄨㄛˇ", "豆": "ㄉㄡˋ", "新": "ㄒㄧㄣ", "起": "ㄑㄧˇ", "像": "ㄒㄧㄤˋ", "彩": "ㄘㄞˇ", "七": "ㄑㄧ", "很": "ㄏㄣˇ", "手": "ㄕㄡˇ", "繼": "ㄐㄧˋ", "版": "ㄅㄢˇ", "回": "ㄏㄨㄟˊ", "差": "ㄔㄚˋ", "心": "ㄒㄧㄣ", "念": "ㄋㄧㄢˋ", "由": "ㄧㄡˊ", "鈕": "ㄋㄧㄡˇ", "後": "ㄏㄡˋ", "樓": "ㄌㄡˊ", "聽": "ㄊㄧㄥ", "粉": "ㄈㄣˇ", "計": "ㄐㄧˋ", "許": "ㄒㄩˇ", "置": "ㄓˋ", "麵": "ㄇㄧㄢˋ", "部": "ㄅㄨˋ", "鍵": "ㄐㄧㄢˋ", "響": "ㄒㄧㄤˇ", "閃": "ㄕㄢˇ", "其": "ㄑㄧˊ", "分": "ㄈㄣ", "接": "ㄐㄧㄝ", "戲": "ㄒㄧˋ", "調": "ㄉㄧㄠˋ", "度": "ㄉㄨˋ", "過": "ㄍㄨㄛˋ", "在": "ㄗㄞˋ", "紙": "ㄓˇ", "那": "ㄋㄚˋ", "好": "ㄏㄠˇ", "空": "ㄎㄨㄥ", "他": "ㄊㄚ", "進": "ㄐㄧㄣˋ", "物": "ㄨˋ", "寫": "ㄒㄧㄝˇ", "備": "ㄅㄟˋ", "鄉": "ㄒㄧㄤ", "就": "ㄐㄧㄡˋ", "星": "ㄒㄧㄥ", "荷": "ㄏㄜˊ", "孔": "ㄎㄨㄥˇ", "超": "ㄔㄠ", "弟": "ㄉㄧˋ", "入": "ㄖㄨˋ", "面": "ㄇㄧㄢˋ", "站": "ㄓㄢˋ", "題": "ㄊㄧˊ", "強": "ㄑㄧㄤˊ", "並": "ㄅㄧㄥˋ", "光": "ㄍㄨㄤ", "標": "ㄅㄧㄠ", "動": "ㄉㄨㄥˋ", "珍": "ㄓㄣ", "和": "ㄏㄢˋ", "零": "ㄌㄧㄥˊ", "草": "ㄘㄠˇ", "才": "ㄘㄞˊ", "做": "ㄗㄨㄛˋ", "最": "ㄗㄨㄟˋ", "畫": "ㄏㄨㄚˋ", "四": "ㄙˋ", "加": "ㄐㄧㄚ", "張": "ㄓㄤ", "能": "ㄋㄥˊ", "不": "ㄅㄨˋ", "果": "ㄍㄨㄛˇ", "的": "˙ㄉㄜ", "自": "ㄗˋ", "放": "ㄈㄤˋ", "路": "ㄌㄨˋ", "造": "ㄗㄠˋ", "鿿": "ㄒㄧㄥˋ", "玩": "ㄨㄢˊ", "譜": "ㄆㄨˇ", "拿": "ㄋㄚˊ", "首": "ㄕㄡˇ", "薰": "ㄒㄩㄣ", "有": "ㄧㄡˇ", "模": "ㄇㄛˊ", "變": "ㄅㄧㄢˋ", "覽": "ㄌㄢˇ", "銀": "ㄧㄣˊ", "白": "ㄅㄞˊ", "左": "ㄗㄨㄛˇ", "滿": "ㄇㄢˇ", "全": "ㄑㄩㄢˊ", "連": "ㄌㄧㄢˊ", "區": "ㄑㄩ", "要": "ㄧㄠˋ", "拇": "ㄇㄨˇ", "盤": "ㄆㄢˊ", "困": "ㄎㄨㄣˋ", "下": "ㄒㄧㄚˋ", "線": "ㄒㄧㄢˋ", "右": "ㄧㄡˋ", "室": "ㄕˋ", "擊": "ㄐㄧ", "幾": "ㄐㄧˇ", "打": "ㄉㄚˇ", "笛": "ㄉㄧˊ", "出": "ㄔㄨ", "風": "ㄈㄥ", "你": "ㄋㄧˇ", "亮": "ㄌㄧㄤˋ", "中": "ㄓㄨㄥ", "平": "ㄆㄧㄥˊ", "始": "ㄕˇ", "器": "ㄑㄧˋ", "月": "ㄩㄝˋ", "聖": "ㄕㄥˋ", "我": "ㄨㄛˇ", "可": "ㄎㄜˇ", "音": "ㄧㄣ", "縮": "ㄙㄨㄛ", "薄": "ㄅㄠˊ", "九": "ㄐㄧㄡˇ", "顆": "ㄎㄜ", "演": "ㄧㄢˇ", "還": "ㄏㄞˊ"};
+/* 長笛譜上的音（長笛是 C 調樂器，譜上的音就是吹出來的音）
+   指法：T 拇指鍵、1 2 3 左手、4 5 6 右手、E 右小指 E♭ 鍵、C 右小指低音 C 鍵
+   高一個八度的 E～C 和低音指法一樣，只是吹得強一點、快一點 */
+const FING={C4:'T123456C',D4:'T123456',E4:'T12345E',F4:'T1234E','F#4':'T1236E',G4:'T123E',A4:'T12E',Bb4:'T14E',B4:'T1E',C5:'1E',D5:'T23456',
+ E5:'T12345E',F5:'T1234E','F#5':'T1236E',G5:'T123E',A5:'T12E',Bb5:'T14E',B5:'T1E',C6:'1E'};
+const FORDER='T123456EC';
+const fkey=s=>[...FORDER].filter(c=>s.has?s.has(c):s.includes(c)).join('');
+const NOTE_OF={};Object.entries(FING).forEach(([n,f])=>{const k=fkey(f);if(!NOTE_OF[k])NOTE_OF[k]=n});
+const HIGH_OF={};Object.entries(FING).forEach(([n,f])=>{const k=fkey(f);if(NOTE_OF[k]!==n)HIGH_OF[k]=n});
+const NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11},SOLF={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+function nmMidi(s){const m=/^([A-G])(b|#)?(\d)$/.exec(s);return 12*(+m[3]+1)+NN[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)}
+function solf(n){const m=/^([A-G])(b|#)?(\d)$/.exec(n);return SOLF[m[1]]+(m[2]==='b'?'♭':m[2]==='#'?'♯':'')}
+function octDot(n){const o=+n.slice(-1);return o<4?-1:o>=5?1:0}
+const NCOL={C:'#ff6b6b',D:'#ffa94d',E:'#ffd43b',F:'#69db7c',G:'#4dabf7',A:'#748ffc',B:'#da77f2'};
+const ncol=n=>NCOL[n[0]];
+const STAGES=[
+ {n:'第一站：左手三兄弟',d:'Si、La、Sol：拇指加上左手手指，右手小指按住 E♭ 鍵。'},
+ {n:'第二站：右手加入',d:'右手食指、中指往下按，吹出 Fa、Mi，還有 Si♭。'},
+ {n:'第三站：高音 Re',d:'高音 Re 要把左手食指放開，其他手指按住。'},
+ {n:'第四站：吹到高音區',d:'高音的 Mi、Fa、Sol 和低音指法一樣，只要吹強一點！'}];
+const SC={F:['','F4','G4','A4','Bb4','C5','D5','E5','F5'],G:['','G4','A4','B4','C5','D5','E5','F#5','G5'],C:['','C5','D5','E5','F5','G5','A5','B5','C6']};
+const SONGS=[
+ {id:'buns',st:0,t:'熱呼呼麵包',bpm:88,bpb:4,key:'G',tip:'只用 Si、La、Sol，一次加一根手指。',m:'B4 A4 G4 - B4 A4 G4 - G4_ G4_ G4_ G4_ A4_ A4_ A4_ A4_ B4 A4 G4 - B4 A4 G4 - B4 A4 G4 - G4_ G4_ G4_ G4_ A4_ A4_ A4_ A4_ B4 A4 G4 -'},
+ {id:'moon',st:0,t:'月光',bpm:92,bpb:4,key:'G',tip:'法國兒歌，一樣只用 Sol、La、Si 三個音。',m:'G4 G4 G4 A4 B4 - A4 - G4 B4 A4 A4 G4 - - - G4 G4 G4 A4 B4 - A4 - G4 B4 A4 A4 G4 - - -'},
+ {id:'mary',st:1,t:'瑪莉有隻小綿羊',bpm:96,bpb:4,key:'F',tip:'Fa 要用右手食指，記得小指還是要按 E♭ 鍵。',m:'3 2 1 2 3 3 3 - 2 2 2 - 3 5 5 - 3 2 1 2 3 3 3 3 2 2 3 2 1 - - -',sc:'F'},
+ {id:'bee',st:1,t:'小蜜蜂',bpm:100,bpb:4,key:'F',tip:'Si♭ 是拇指、左手食指加上右手食指。',m:'5 3 3 - 4 2 2 - 1 2 3 4 5 5 5 - 5 3 3 - 4 2 2 - 1 3 5 5 3 - - - 2 2 2 2 2 3 4 - 3 3 3 3 3 4 5 - 5 3 3 - 4 2 2 - 1 3 5 5 1 - - -',sc:'F'},
+ {id:'joy',st:1,t:'快樂頌',bpm:100,bpb:4,key:'F',tip:'手指一格一格的移動，像走樓梯。',m:'3 3 4 5 5 4 3 2 1 1 2 3 3. 2_ 2 - 3 3 4 5 5 4 3 2 1 1 2 3 2. 1_ 1 -',sc:'F'},
+ {id:'bell',st:1,t:'聖誕鈴聲',bpm:112,bpb:4,key:'F',tip:'很多連續的 La，手指按住不用動。',m:'3 3 3 - 3 3 3 - 3 5 1. 2_ 3 - - - 4 4 4. 4_ 4 3 3 3_ 3_ 3 2 2 3 2 - 5 - 3 3 3 - 3 3 3 - 3 5 1. 2_ 3 - - - 4 4 4. 4_ 4 3 3 3_ 3_ 5 5 4 2 1 - - -',sc:'F'},
+ {id:'star',st:2,t:'小星星',bpm:96,bpb:4,key:'F',tip:'Do 跳到高音 Re：放開左手食指，其他手指都按下去。',m:'1 1 5 5 6 6 5 - 4 4 3 3 2 2 1 - 5 5 4 4 3 3 2 - 5 5 4 4 3 3 2 - 1 1 5 5 6 6 5 - 4 4 3 3 2 2 1 -',sc:'F'},
+ {id:'london',st:2,t:'倫敦鐵橋',bpm:100,bpb:4,key:'F',tip:'Do 和高音 Re 換來換去，手指要一起動。',m:'5. 6_ 5 4 3 4 5 - 2 3 4 - 3 4 5 - 5. 6_ 5 4 3 4 5 - 2 - 5 - 3 1 - -',sc:'F'},
+ {id:'home',st:2,t:'念故鄉',bpm:66,bpb:4,key:'F',tip:'慢慢吹，長音要一直按住。',m:'3 5 5 - 3 2 1 - 2 3 5 3 2 - - - 3 5 5 - 3 2 1 - 2 3 2 1 1 - - -',sc:'F'},
+ {id:'saints',st:2,t:'聖者進行曲',bpm:116,bpb:4,key:'F',tip:'休止符的地方手指可以先準備好下一個音。',m:'0 1 3 4 5 - - - 0 1 3 4 5 - - - 0 1 3 4 5 - 3 - 1 - 3 - 2 - - - 0 3 3 2 1 - 1 - 3 - 5 - 5 4 - - 0 0 3 4 5 - 3 - 1 - 2 - 1 - - -',sc:'F'},
+ {id:'joyhi',st:3,t:'快樂頌・高音版',bpm:96,bpb:4,key:'C',tip:'高音 Mi、Fa、Sol 跟低音指法一樣，吹強一點就好。',m:'3 3 4 5 5 4 3 2 1 1 2 3 3. 2_ 2 - 3 3 4 5 5 4 3 2 1 1 2 3 2. 1_ 1 -',sc:'C'},
+ {id:'starhi',st:3,t:'小星星・高音版',bpm:92,bpb:4,key:'C',tip:'從 Do 跳到高音 Sol 和 La。',m:'1 1 5 5 6 6 5 - 4 4 3 3 2 2 1 - 5 5 4 4 3 3 2 - 5 5 4 4 3 3 2 - 1 1 5 5 6 6 5 - 4 4 3 3 2 2 1 -',sc:'C'},
+ {id:'canon',st:3,t:'卡農',bpm:76,bpb:4,key:'C',ch:'C G Am Em F C F G',tip:'從高音一路走下來，還有一連串的半拍，是最難的曲子！',m:'E5 D5 C5 B4 A4 G4 A4 B4 C5 B4 A4 G4 F4 E4 F4 D4 E5_ C5_ D5_ B4_ C5_ A4_ B4_ G4_ A4_ F4_ G4_ E4_ F4_ D4_ E4_ C5_ E5 D5 C5 B4 A4 G4 A4 B4 C5 B4 A4 G4 F4 E4 F4 D4 C5 - - -'}
+];
+function parseSong(S){const ns=[];let t=0,sc=SC[S.sc||'C'];
+ S.m.trim().split(/\s+/).forEach(tok=>{
+  if(tok==='-'){const l=ns[ns.length-1];if(l&&Math.abs(l.e-t)<1e-6){l.d+=1;l.e+=1}t+=1;return}
+  let d=1;if(tok.endsWith('_')){d=.5;tok=tok.slice(0,-1)}else if(tok.endsWith('.')){d=1.5;tok=tok.slice(0,-1)}
+  if(tok==='0'){t+=d;return}
+  const n=/^\d$/.test(tok)?sc[+tok]:tok;ns.push({n,w:nmMidi(n),f:fkey(FING[n]),b:t,d,e:t+d});t+=d});
+ return {ns,len:t}}
+function simplify(ns){const out=[];ns.forEach(n=>{if(n.d<1&&Math.abs(n.b%1)>1e-6&&out.length){const l=out[out.length-1];l.d+=n.d;l.e=n.e;return}out.push(Object.assign({},n))});return out}
+
+let AC=null,MG=null,VO=null;
+const TRANS=0; /* 長笛是 C 調樂器 */
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.85;const comp=AC.createDynamicsCompressor();MG.connect(comp);comp.connect(AC.destination)}
+ if(AC.state==='suspended'&&!(G&&G.paused))AC.resume();return AC}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function gEnv(D,t,peak,dec,att=.005){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(D);return g}
+function osc(type,f,t,stop,dest){const o=AC.createOscillator();o.type=type;o.frequency.value=f;o.connect(dest);o.start(t);o.stop(stop);return o}
+/* 一支會一直響的豎笛聲：換指法就換音高，吹氣才有聲音 */
+function voice(){if(VO)return VO;ac();
+ const o=AC.createOscillator();o.type='sine';const o2=AC.createOscillator();o2.type='triangle';
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;lp.Q.value=.8;
+ const g=AC.createGain();g.gain.value=0;const g2=AC.createGain();g2.gain.value=.35;
+ o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(MG);
+ const vib=AC.createOscillator();vib.frequency.value=5;const vg=AC.createGain();vg.gain.value=0;vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+ const nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.7;const ng=AC.createGain();ng.gain.value=0;ns.connect(bp);bp.connect(ng);ng.connect(MG);
+ o.start();o2.start();vib.start();ns.start();
+ VO={o,o2,lp,g,ng,on:false,note:null,
+  set(note,on){const t=AC.currentTime;const ok=on&&note;
+   if(note&&note!==this.note){const f=mf(nmMidi(note)+TRANS);o.frequency.setTargetAtTime(f,t,.012);o2.frequency.setTargetAtTime(f,t,.012);lp.frequency.setTargetAtTime(Math.min(4200,f*5),t,.02)}
+   if(ok&&!this.on){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(.32,t+.03);g.gain.linearRampToValueAtTime(.26,t+.1);vg.gain.setTargetAtTime(5,t+.35,.3)}
+   if(!ok&&this.on){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.05);vg.gain.cancelScheduledValues(t);vg.gain.setValueAtTime(0,t)}
+   ng.gain.setTargetAtTime(on&&!note?.05:on?.025:0,t,.02);
+   this.on=!!ok;if(note)this.note=note},
+  tongue(){if(!this.on)return;const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.06,t);g.gain.linearRampToValueAtTime(.32,t+.03);g.gain.linearRampToValueAtTime(.26,t+.1)}};
+ return VO}
+function playNote(n,t,len=.5){const f=mf(nmMidi(n)+TRANS);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(4200,f*5);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.setValueAtTime(.16,t+len);g.gain.exponentialRampToValueAtTime(.0001,t+len+.12);lp.connect(g);g.connect(MG);osc('sine',f,t,t+len+.2,lp);osc('triangle',f,t,t+len+.2,lp)}
+function bass(m,t){osc('triangle',mf(m+TRANS),t,t+.5,gEnv(MG,t,.22,.45,.01))}
+function pad(ms,t){ms.forEach(m=>osc('sine',mf(m+TRANS),t,t+.35,gEnv(MG,t,.045,.3,.01)))}
+function tick(t,hi){osc('sine',hi?1760:1320,t,t+.06,gEnv(MG,t,.12,.05,.001))}
+function fanfare(ok){const t=ac().currentTime+.05;(ok?['C4','E4','G4','C5','E5']:['G4','F4','E4','D4','C4']).forEach((n,i)=>playNote(n,t+i*(ok?.11:.16),.12))}
+/* 麥克風吹氣偵測 */
+const MIC={on:false,lvl:0,thr:.05,an:null,buf:null};
+async function micStart(){if(MIC.an)return true;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
+ ac();const src=AC.createMediaStreamSource(s);const an=AC.createAnalyser();an.fftSize=1024;src.connect(an);MIC.an=an;MIC.buf=new Float32Array(an.fftSize);return true}catch(e){return false}}
+function micLevel(){if(!MIC.an)return 0;MIC.an.getFloatTimeDomainData(MIC.buf);let s=0;for(const v of MIC.buf)s+=v*v;MIC.lvl=Math.sqrt(s/MIC.buf.length);return MIC.lvl}
+
+const INK='#3a2a4a';
+/* 原創吉祥物：豆豆（頭上頂著音符的圓糰子） */
+function mascot(e='norm',sz=80,body='#fff6e3'){
+ const eyes=e==='happy'?`<path d="M34 56 q6 -7 12 0 M58 56 q6 -7 12 0" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`
+  :e==='wow'?`<circle cx="40" cy="55" r="4.2" fill="${INK}"/><circle cx="64" cy="55" r="4.2" fill="${INK}"/>`
+  :`<circle cx="40" cy="56" r="3.2" fill="${INK}"/><circle cx="64" cy="56" r="3.2" fill="${INK}"/>`;
+ const mouth=e==='happy'?`<path d="M45 64 q7 9 14 0Z" fill="#ff6f91" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`
+  :e==='wow'?`<ellipse cx="52" cy="67" rx="4" ry="5" fill="#ff6f91" stroke="${INK}" stroke-width="2.4"/>`
+  :e==='sad'?`<path d="M46 68 q6 -5 12 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`
+  :`<path d="M47 64 q5 5 10 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 -6 104 106" width="${sz}" height="${sz}" class="masc">
+ <path d="M60 30 L60 6 q10 4 14 12" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+ <ellipse cx="54" cy="30" rx="8" ry="6" transform="rotate(-20 54 30)" fill="#ffcf4a" stroke="${INK}" stroke-width="3"/>
+ <ellipse cx="34" cy="92" rx="11" ry="6" fill="#ffe9c2" stroke="${INK}" stroke-width="3"/><ellipse cx="70" cy="92" rx="11" ry="6" fill="#ffe9c2" stroke="${INK}" stroke-width="3"/>
+ <path d="M52 32 C82 32 96 50 96 66 C96 84 78 92 52 92 C26 92 8 84 8 66 C8 50 22 32 52 32Z" fill="${body}" stroke="${INK}" stroke-width="3.4"/>
+ <ellipse cx="28" cy="66" rx="7" ry="4.5" fill="#ffb3c1"/><ellipse cx="76" cy="66" rx="7" ry="4.5" fill="#ffb3c1"/>
+ ${eyes}${mouth}</svg>`}
+/* 五線譜（不畫譜號）：notes=[k,...] */
+function staffSVG(notes,cols,w=320){const gap=10,top=24,bot=top+4*gap,dx=Math.min(36,(w-40)/Math.max(1,notes.length));
+ const step={1:-2,2:-1,3:0,4:1,5:2,6:3,7:4,8:5,9:6,10:7};
+ let s=`<svg viewBox="0 0 ${w} 110" width="100%" class="staff">`;
+ for(let i=0;i<5;i++)s+=`<line x1="8" x2="${w-8}" y1="${top+i*gap}" y2="${top+i*gap}" stroke="${INK}" stroke-width="1.6"/>`;
+ notes.forEach((k,i)=>{const x=30+i*dx,y=bot-step[k]*gap/2;
+  if(k===1)s+=`<line x1="${x-12}" x2="${x+12}" y1="${bot+gap}" y2="${bot+gap}" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5.4" transform="rotate(-18 ${x} ${y})" fill="${cols[k<=8?k-1:k-8]}" stroke="${INK}" stroke-width="2"/>
+  <text x="${x}" y="104" text-anchor="middle" font-size="11" font-weight="900" fill="${INK}">${LBL[k]}</text>${k>=8?`<circle cx="${x}" cy="90" r="1.8" fill="${INK}"/>`:''}`});
+ return s+'</svg>'}
+/* 鋼琴鍵盤圖：C4 到 E5，標出用到的音 */
+function pianoSVG(used,th){const n=10,w=36,W=n*w+8,H=120,blk=[0,1,3,4,5,7,8];
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:420px;display:block;margin:0 auto">`;
+ for(let i=0;i<n;i++){const k=i+1,on=used.includes(k),x=4+i*w;
+  s+=`<rect x="${x}" y="4" width="${w-2}" height="${H-8}" rx="5" fill="${on?colOf(th,k):'#fffdf8'}" stroke="${INK}" stroke-width="2.4"/>
+  <text x="${x+w/2-1}" y="${H-16}" text-anchor="middle" font-size="12" font-weight="900" fill="${INK}">${LBL[k]}</text>${k>=8?`<circle cx="${x+w/2-1}" cy="${H-31}" r="2" fill="${INK}"/>`:''}`}
+ blk.forEach(i=>{if(i+1>=n)return;const x=4+(i+1)*w-w*.32;s+=`<rect x="${x}" y="4" width="${w*.6}" height="${H*.52}" rx="4" fill="#2a2040" stroke="${INK}" stroke-width="2"/>`});
+ s+=`<path d="M${4+w/2-1} ${H*.62} l-7 -10 h14z" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+ return s+'</svg>'}
+
+/* ---------- 長笛造型 ---------- */
+const BODY={silver:{n:'閃亮銀',need:0,c:'#dfe4ee'},gold:{n:'閃亮金',need:2,c:'#f4cf62'},rgold:{n:'玫瑰金',need:5,c:'#f4b7a6'},pink:{n:'櫻花粉',need:8,c:'#ffb3cf'},
+ sky:{n:'天空藍',need:12,c:'#9fd0ff'},mint:{n:'薄荷綠',need:16,c:'#9ee6c6'},lav:{n:'薰衣草',need:22,c:'#c7b4ff'},rainbow:{n:'彩虹',need:30,rb:1}};
+const METAL={pearl:{n:'珍珠白按鍵',need:0,c:'#ffffff'},silver:{n:'銀色按鍵',need:6,c:'#c9d0dc'},gold:{n:'金色按鍵',need:14,c:'#f4c84a'}};
+const STK={star:{n:'星星',need:1},heart:{n:'愛心',need:3},note:{n:'音符',need:7},flower:{n:'小花',need:10},bow:{n:'蝴蝶結',need:18}};
+const STK_AT={star:[62,150],heart:[205,150],note:[538,150],flower:[890,150],bow:[262,112]};
+/* 每個按鍵在 1000×300 畫面上的位置 */
+const KEYPOS={1:[320,150,'1'],2:[400,150,'2'],3:[478,150,'3'],T:[360,234,'拇指鍵'],4:[600,150,'4'],5:[678,150,'5'],6:[756,150,'6'],E:[846,232,'E♭鍵'],C:[940,232,'C鍵']};
+function CL(){const p=P();p.cl=p.cl||{body:'silver',metal:'pearl',stk:[]};return p.cl}
+function sticker(id,x,y,s=1){const g=b=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;
+ switch(id){
+ case 'star':return g(`<path d="M0 -13 L4 -4 L13 -3 L6 3 L8 12 L0 7 L-8 12 L-6 3 L-13 -3 L-4 -4Z" fill="#ffd43b" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`);
+ case 'heart':return g(`<path d="M0 11 C-14 1 -12 -11 -5 -11 C-2 -11 0 -8 0 -6 C0 -8 2 -11 5 -11 C12 -11 14 1 0 11Z" fill="#ff7aa2" stroke="${INK}" stroke-width="2.4"/>`);
+ case 'note':return g(`<path d="M3 -12 L3 6" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M3 -12 q8 2 9 9" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><ellipse cx="-2" cy="7" rx="6" ry="4.5" transform="rotate(-20 -2 7)" fill="#9b7bff" stroke="${INK}" stroke-width="2.4"/>`);
+ case 'flower':return g([0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="5" ry="7" transform="rotate(${a})" fill="#ffb3d1" stroke="${INK}" stroke-width="2"/>`).join('')+`<circle r="4.5" fill="#ffd43b" stroke="${INK}" stroke-width="2"/>`);
+ case 'bow':return g(`<path d="M0 0 L-14 -8 L-14 8Z M0 0 L14 -8 L14 8Z" fill="#ff5c8a" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><circle r="4" fill="#ff9ab8" stroke="${INK}" stroke-width="2"/>`);
+ }return ''}
+function clarSVG(opt,hl='',lab=false,w='100%',cls='cl'){opt=opt||CL();const B=BODY[opt.body]||BODY.silver,M=(METAL[opt.metal]||METAL.pearl).c;
+ const O=`stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"`,fill=B.rb?'url(#frb)':B.c,on=k=>hl.includes(k),HC='#ff8a3c';
+ let s=`<svg viewBox="0 0 1000 300" width="${w}" class="${cls}"><defs><linearGradient id="frb" x1="0" x2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset=".25" stop-color="#ffd166"/><stop offset=".5" stop-color="#8be0a4"/><stop offset=".75" stop-color="#7fb7ff"/><stop offset="1" stop-color="#c49bff"/></linearGradient>
+ <linearGradient id="fsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+ <rect x="12" y="134" width="976" height="32" rx="12" fill="${fill}" ${O}/><rect x="12" y="134" width="976" height="32" rx="12" fill="url(#fsh)"/>
+ <rect x="8" y="130" width="26" height="40" rx="8" fill="${fill}" ${O}/>
+ <path d="M258 130 v40 M800 130 v40" stroke="${INK}" stroke-width="3"/><rect x="252" y="129" width="12" height="42" rx="3" fill="${fill}" ${O}/><rect x="794" y="129" width="12" height="42" rx="3" fill="${fill}" ${O}/>
+ <ellipse cx="128" cy="134" rx="34" ry="13" fill="${fill}" ${O}/><ellipse cx="128" cy="134" rx="11" ry="6" fill="#1f1b2b"/>
+ <path d="M290 126 H790" stroke="${M}" stroke-width="5" stroke-linecap="round"/><path d="M290 126 H790" stroke="${INK}" stroke-width="1.2" opacity=".5"/>
+ <path d="M360 212 L352 170 M846 212 L830 168 M940 212 L930 168" stroke="${B.rb?'#c9d0dc':B.c}" stroke-width="7" stroke-linecap="round"/><path d="M360 212 L352 170 M846 212 L830 168 M940 212 L930 168" stroke="${INK}" stroke-width="1.4" opacity=".5"/>`;
+ ['1','2','3','4','5','6'].forEach(k=>{const [x,y]=KEYPOS[k];s+=`<circle cx="${x}" cy="${y}" r="25" fill="${on(k)?HC:(B.rb?'#e8ecf4':B.c)}" ${O}/><circle cx="${x}" cy="${y}" r="16" fill="${on(k)?'#ffb37a':M}" stroke="${INK}" stroke-width="2"/>`});
+ const key=(k,rx,ry)=>{const [x,y]=KEYPOS[k];return `<rect x="${x-rx}" y="${y-ry}" width="${rx*2}" height="${ry*2}" rx="${Math.min(rx,ry)}" fill="${on(k)?HC:M}" stroke="${INK}" stroke-width="3.2"/>`};
+ s+=key('T',30,17)+key('E',30,15)+key('C',28,15);
+ if(lab)Object.entries(KEYPOS).forEach(([k,[x,y,n]])=>{if(y>200)s+=`<text x="${x}" y="${y+40}" text-anchor="middle" font-size="20" font-weight="900" fill="${INK}">${n}</text>`;else s+=`<text x="${x}" y="${y-36}" text-anchor="middle" font-size="18" font-weight="900" fill="${INK}" opacity=".75">${n}</text>`});
+ s+=(opt.stk||[]).map(id=>STK_AT[id]?sticker(id,STK_AT[id][0],STK_AT[id][1],1.2):'').join('');
+ return s+'</svg>'}
+/* 小小的指法圖（寫在音符上） */
+function miniFing(x,cx,cy,f,s){const P2=[['1',-2.6,0],['2',-1.8,0],['3',-1,0],['4',.6,0],['5',1.4,0],['6',2.2,0],['T',-2.2,1.3],['E',3,1.3],['C',3.8,1.3]];
+ x.fillStyle='rgba(255,255,255,.92)';x.strokeStyle='#2a2040';x.lineWidth=1.5;rr(x,cx-s*4.4,cy-s*1.4,s*8.8,s*3.6,s*.8);x.fill();x.stroke();
+ x.fillStyle='#c9c0d8';x.fillRect(cx-s*4,cy-s*.18,s*8.4,s*.36);
+ P2.forEach(([k,dx,dy])=>{x.beginPath();x.arc(cx+dx*s,cy+dy*s,s*.38,0,7);x.fillStyle=f.includes(k)?'#ff8a3c':'#fff';x.fill();x.stroke()})}
+function curtains(){return `<svg class="curt" viewBox="0 0 400 300" preserveAspectRatio="none">
+ <path d="M0 0 H70 C64 80 80 170 40 300 H0Z" fill="#2fb58a"/><path d="M22 0 C26 90 16 200 8 300" stroke="#1f8c69" stroke-width="6" fill="none"/><path d="M46 0 C50 100 44 200 30 300" stroke="#1f8c69" stroke-width="5" fill="none"/>
+ <path d="M400 0 H330 C336 80 320 170 360 300 H400Z" fill="#2fb58a"/><path d="M378 0 C374 90 384 200 392 300" stroke="#1f8c69" stroke-width="6" fill="none"/><path d="M354 0 C350 100 356 200 370 300" stroke="#1f8c69" stroke-width="5" fill="none"/>
+ <path d="M0 0 H400 V26 C360 44 330 18 300 34 C270 50 240 22 200 36 C160 22 130 50 100 34 C70 18 40 44 0 26Z" fill="#4cc9a0"/>
+ ${[40,100,160,220,280,340].map(x=>`<circle cx="${x}" cy="30" r="5" fill="#ffd43b"/>`).join('')}</svg>`}
+/* 五線譜上畫一個音（給小教室和結果用） */
+function noteStaff(n,w=120){const st=stepOf(n),gap=10,mid=60,y=s=>mid-(s-34)*gap/2;let s=`<svg viewBox="0 0 ${w} 120" width="${w}">`;
+ for(let i=0;i<5;i++){const yy=y(30+i*2);s+=`<line x1="6" x2="${w-6}" y1="${yy}" y2="${yy}" stroke="${INK}" stroke-width="1.6"/>`}
+ ledgers(st).forEach(l=>s+=`<line x1="${w/2-16}" x2="${w/2+16}" y1="${y(l)}" y2="${y(l)}" stroke="${INK}" stroke-width="1.6"/>`);
+ const acc=n.includes('b')?'♭':n.includes('#')?'♯':'';
+ return s+(acc?`<text x="${w/2-22}" y="${y(st)+6}" font-size="18" font-weight="900" fill="${INK}" text-anchor="middle">${acc}</text>`:'')+`<ellipse cx="${w/2}" cy="${y(st)}" rx="8" ry="6" transform="rotate(-18 ${w/2} ${y(st)})" fill="${ncol(n)}" stroke="${INK}" stroke-width="2.2"/></svg>`}
+function stepOf(n){return 'CDEFGAB'.indexOf(n[0])+7*(+n.slice(-1))}
+function ledgers(st){const L=[];for(let s=28;s>=st;s-=2)L.push(s);for(let s=40;s<=st;s+=2)L.push(s);return L}
+
+function zcell(c,z){if(!z)return esc(c);let lt='',t='',b=z;if(b[0]==='˙'){lt='˙';b=b.slice(1)}const m=b.match(/[ˊˇˋ]$/);if(m){t=m[0];b=b.slice(0,-1)}
+ return `<span class="zc"><span class="h">${esc(c)}</span><span class="bp"><span class="sy">${lt?'<i class="lt">˙</i>':''}${[...b].map(y=>`<i>${y}</i>`).join('')}</span>${t?`<b class="tn">${t}</b>`:''}</span></span>`}
+function zyRun(r){if(ZYR[r])return ZYR[r];const out=[];let i=0;while(i<r.length){let hit=0;for(let L=Math.min(8,r.length-i);L>1;L--){const s=r.substr(i,L);if(ZYR[s]){out.push(...ZYR[s]);i+=L;hit=1;break}}if(!hit){out.push(ZYC[r[i]]||'');i++}}return out}
+function zyText(t){return t.replace(/[一-鿿]+/g,r=>{const z=zyRun(r);return [...r].map((c,i)=>zcell(c,z[i])).join('')})}
+function zyAll(root){if(!root||!ZYON)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!/[一-鿿]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;let p=n.parentNode;while(p&&p!==root){if(p.nodeName==='svg'||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA'||(p.classList&&(p.classList.contains('zc')||p.classList.contains('nz'))))return NodeFilter.FILTER_REJECT;p=p.parentNode}return NodeFilter.FILTER_ACCEPT}});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const s=document.createElement('span');s.innerHTML=zyText(esc(n.nodeValue).replace(/&amp;/g,'&'));n.replaceWith(...s.childNodes)})}
+let zyBusy=false;new MutationObserver(()=>{if(zyBusy)return;zyBusy=true;requestAnimationFrame(()=>{try{zyAll(document.body)}catch(e){}zyBusy=false;})}).observe(document.body,{childList:true,subtree:true});
+
+
+const SKEY='flutefest-save';
+const DIFFS=['簡單','普通','困難'];
+const DSUB=['慢慢來，音符上有指法圖','原本的速度，只寫音名','快一點，只看五線譜'];
+const BLOW=[['auto','自動吹','手指按對就會響'],['btn','按鈕吹','按吹嘴或空白鍵吹氣'],['mic','用嘴吹','對著平板的麥克風吹氣']];
+const KEYMAP={q:'R',w:'T',e:'A',a:'1',s:'2',d:'3',f:'E',j:'4',k:'5',l:'6',';':'F'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DB=(()=>{try{return JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){return {}}})();
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(DB))}catch(e){}}
+function P(){return DB.p=DB.p||{best:{},blow:'auto',zy:false}}
+function stars(){return Object.values(P().best).reduce((a,x)=>a+(x.st||0),0)}
+function cleared(id){return [0,1,2].some(j=>((P().best[id+'-'+j]||{}).st||0)>=1)}
+function prevOf(s){const i=SONGS.indexOf(s);return i<3?null:SONGS[i-1]}
+function songOpen(s){if(DB.all)return true;const pv=prevOf(s);return !pv||cleared(pv.id)}
+let ZYON=false,G=null,RAF=0,FREE=null;
+const PRESS=new Set(),PT={};let BLOWING=false;
+function curF(){return fkey(PRESS)}
+function curNote(){return NOTE_OF[curF()]||null}
+function stopLoop(){cancelAnimationFrame(RAF);RAF=0;window.onkeydown=null;window.onkeyup=null;PRESS.clear();BLOWING=false;if(VO)VO.set(null,false)}
+function view(h,cls=''){stopLoop();G=null;FREE=null;const a=$('#app');a.className=cls;a.innerHTML=h;window.scrollTo(0,0)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function nameHTML(n){const d=octDot(n);return `<span class="nm${d>0?' hi':d<0?' lo':''}">${solf(n)}</span>`}
+
+/* ---------- 標題 ---------- */
+function scrTitle(){ZYON=false;
+ view(`<div class="stg nz">${curtains()}<div class="spot"></div>
+ <div class="fnotes">${['♪','♫','♩','♪','♬','♫'].map((n,i)=>`<i style="left:${8+i*16}%;animation-delay:${i*.9}s;color:${Object.values(NCOL)[i]}">${n}</i>`).join('')}</div>
+ <div class="ban"><span>彩虹長笛</span><b>節奏祭</b></div>
+ <div class="scene"><div class="tcl">${clarSVG(CL())}</div><div class="sm2">${mascot('happy',96)}</div></div>
+ <button class="startb" onclick="go()">開始吹長笛</button>
+ <div class="tst">★ ${stars()}　·　過關 ${SONGS.filter(s=>cleared(s.id)).length} 首</div>
+ <button class="parent" onclick="togAll()">家長：${DB.all?'改回過關才打開':'直接打開全部歌曲'}</button></div>`,'bgT')}
+function togAll(){DB.all=!DB.all;save();toast(DB.all?'全部歌曲都打開了':'改回過關才打開');scrTitle()}
+function go(){ac();ZYON=P().zy===true;scrSongs()}
+function togZy(){const p=P();p.zy=!p.zy;save();ZYON=p.zy;scrSongs()}
+
+/* ---------- 歌單 ---------- */
+function starRow(b){const n=(b&&b.st)||0;return `<span class="srow">${[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}${b&&b.fc?'<em class="fc">全連擊</em>':''}</span>`}
+function songCard(s){const p=P(),lock=!songOpen(s),pv=prevOf(s),i=SONGS.indexOf(s);
+ return `<button class="song${lock?' lock':''}" onclick="${lock?`toast('先過關「${pv.t}」就能打開')`:`scrSong('${s.id}')`}">
+ <div class="no" style="background:${['#ffd43b','#9fd4ff','#9be3b6','#ff9fb8'][s.st]}">${i+1}</div><div class="si"><b>${s.t}</b>${lock?`<small>過關「${pv.t}」以後打開</small>`:`<div class="dr">${DIFFS.map((d,j)=>`<span><small>${d}</small>${starRow(p.best[s.id+'-'+j])}</span>`).join('')}</div>`}</div>${lock?'<div class="lk">🔒</div>':''}</button>`}
+function scrSongs(){const ts=stars();
+ view(`<div class="top"><button class="ib" onclick="scrTitle()">‹</button><div></div><div class="tr"><button class="zyb nz" onclick="togZy()">注音：${ZYON?'開':'關'}</button><div class="tot">★ ${ts}</div></div></div>
+ <div class="hero"><button class="hp" onclick="scrShop()">${clarSVG(CL(),'',false,240)}<span>我的長笛</span></button>
+ <div class="hm"><button onclick="scrFree()"><b>🎵</b><span>自由吹奏</span></button><button onclick="scrClass()"><b>📖</b><span>指法圖鑑</span></button><button onclick="scrShop()"><b>🎨</b><span>設計長笛</span></button></div></div>
+ ${STAGES.map((st,k)=>`<h3 class="sec">${st.n}</h3><p class="sm c">${st.d}</p><div class="songs">${SONGS.filter(s=>s.st===k).map(songCard).join('')}</div>`).join('')}`,'bgS')}
+function usedNotes(S){return [...new Set(parseSong(S).ns.map(n=>n.n))].sort((a,b)=>nmMidi(a)-nmMidi(b))}
+function scrSong(id){const s=SONGS.find(x=>x.id===id),p=P(),un=usedNotes(s);
+ const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ ov.innerHTML=`<div class="box"><h2>${s.t}</h2><p class="tip">${s.tip}</p>
+ <div class="unotes">${un.map(n=>`<span style="background:${ncol(n)}">${nameHTML(n)}</span>`).join('')}</div>
+ <div class="dbtn">${DIFFS.map((d,j)=>{const b=p.best[s.id+'-'+j];return `<button class="go d${j}" onclick="this.closest('.ov').remove();startSong('${id}',${j},0)"><b>${d}</b>${starRow(b)}<small>${b?'最高 '+b.s+' 分':DSUB[j]}</small></button>`}).join('')}
+ <button class="prac" onclick="this.closest('.ov').remove();startSong('${id}',0,1)"><b>練習模式</b><small>音符會等你按對指法</small></button></div>
+ <button class="tg" onclick="P().acc=P().acc===false;save();this.innerHTML=accTxt()">${accTxt()}</button>
+ <button class="x" onclick="this.closest('.ov').remove()">關閉</button></div>`;
+ document.body.appendChild(ov)}
+function accTxt(){return P().acc===false?'伴奏：關（只有長笛）':'伴奏：開'}
+async function setBlow(k,el){if(k==='mic'){const ok=await micStart();if(!ok){toast('沒辦法使用麥克風，請在瀏覽器允許麥克風');return}}
+ P().blow=k;save();el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+
+/* ---------- 長笛控制器（可以按的長笛） ---------- */
+function ctrlHTML(){return `<div class="ctrl" id="ctrl"><div class="clbox">${clarSVG(CL(),'',true)}
+ ${Object.entries(KEYPOS).map(([k,[x,y]])=>`<div class="hk k${k}" data-f="${k}" style="left:${x/10}%;top:${y/3}%"></div>`).join('')}
+ <div class="hand l">左手</div><div class="hand r">右手</div></div>
+ <div class="now" id="now"></div></div>`}
+function bindCtrl(onChange){
+ document.querySelectorAll('.hk').forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();ac();const f=el.dataset.f;PT[e.pointerId]=f;
+  if(f==='blow')BLOWING=true;else PRESS.add(f);el.classList.add('on');onChange()}));
+ const up=e=>{const f=PT[e.pointerId];if(f==null)return;delete PT[e.pointerId];
+  if(f==='blow')BLOWING=false;else if(!Object.values(PT).includes(f))PRESS.delete(f);const el=document.querySelector(`.hk[data-f="${f}"]`);if(el&&!Object.values(PT).includes(f))el.classList.remove('on');onChange()};
+ window.onpointerup=up;window.onpointercancel=up;
+ window.onkeydown=e=>{if(e.repeat)return;const k=e.key.toLowerCase();if(KEYMAP[k]){PRESS.add(KEYMAP[k]);mark();onChange()}if(e.key===' '){e.preventDefault();BLOWING=true;mark();onChange()}if(e.key==='Escape'&&G)pauseG()};
+ window.onkeyup=e=>{const k=e.key.toLowerCase();if(KEYMAP[k]){PRESS.delete(KEYMAP[k]);mark();onChange()}if(e.key===' '){BLOWING=false;mark();onChange()}}}
+function mark(){document.querySelectorAll('.hk').forEach(el=>{const f=el.dataset.f;el.classList.toggle('on',f==='blow'?BLOWING:PRESS.has(f))})}
+function guide(f){document.querySelectorAll('.hk').forEach(el=>el.classList.toggle('gd',f!=null&&f.includes(el.dataset.f)&&el.dataset.f!=='blow'))}
+function showNow(){const el=$('#now');if(!el)return;const n=curNote();
+ el.innerHTML=n?`<i style="background:${ncol(n)}"></i>你按的是 ${nameHTML(n)}${HIGH_OF[curF()]?`（吹強一點是高音 ${nameHTML(HIGH_OF[curF()])}）`:''}`:`<i style="background:#ccc"></i>這個指法吹不出歌裡的音`}
+
+/* ---------- 演奏 ---------- */
+const KEYT={C:0,F:5,G:7};
+function chordAt(w,key){const T=KEYT[key],r=((w-T)%12+12)%12;const root=[0,4,7].includes(r)?0:[5,9].includes(r)?5:7;return chordM(48+T+root,root===0||root===5||root===7?0:0)}
+function chordM(root){return [root,[root+12,root+16,root+19]]}
+const CHN={C:[48,[60,64,67]],F:[53,[60,65,69]],G:[55,[59,62,67]],Am:[45,[57,60,64]],Em:[52,[55,59,64]],Dm:[50,[57,62,65]]};
+function startSong(id,diff,practice){
+ const S=SONGS.find(x=>x.id===id),p=P(),f=practice?.8:[.8,1,1.12][diff],spb=60/(S.bpm*f);
+ const pr=parseSong(S);let ns=pr.ns;if(diff===0&&!practice)ns=simplify(ns);
+ const fall=practice?3:[3.2,2.6,2.1][diff],cnt=S.bpb===6?2:S.bpb,cs=S.bpb===6?spb*3:spb,lead=Math.max(fall,cnt*cs)+.6;
+ const blow='auto';
+ view(`<div class="play cp"><div class="hud"><button class="ib" onclick="pauseG()">❚❚</button>
+  <div class="sn"><b>${S.t}</b><small>${practice?'練習模式':DIFFS[diff]}</small></div>
+  ${practice?`<div class="prog" id="prog">0 / ${ns.length}</div>`:`<div class="gauge"><i id="gv"></i><em></em><span class="nz">過關</span></div><div class="sc" id="sc">0</div>`}
+  <div id="masc">${mascot('norm',52)}</div>${blow==='mic'?'<div class="micm"><i id="mm"></i></div>':''}</div>
+  <div class="stage"><canvas id="cv"></canvas></div>${ctrlHTML()}</div>`,'bgP');
+ const cv=$('#cv');
+ G={S,diff,practice,spb,fall,lead,cv,blow,cx:cv.getContext('2d'),showF:diff===0||practice,showN:diff<2||practice,
+  notes:ns.map(n=>Object.assign({},n,{t:lead+n.b*spb,dur:n.d*spb,st:0,L:n.d>=2&&n.d*spb>=.75})),
+  score:0,combo:0,max:0,per:0,good:0,miss:0,gauge:0,fx:[],mood:'norm',moodT:0,vt:0,last:ac().currentTime,ev:[],ei:0,len:pr.len,
+  hold:null,hOK:0,hNG:0,snd:null,lastF:'',lastB:false,
+  win:diff===0||practice?[.13,.3]:diff===1?[.1,.24]:[.08,.19]};
+ G.N=G.notes.length;G.nL=G.notes.filter(n=>n.L).length;G.end=G.notes[G.N-1].t+G.notes[G.N-1].dur+1.2;
+ if(!practice){for(let i=0;i<cnt;i++)G.ev.push({t:lead-(cnt-i)*cs,f:tt=>tick(tt,i===0),n:cnt-i});
+  if(p.acc!==false){const hu=S.bpb===4?2:S.bpb===6?3:S.bpb,prog=S.ch?S.ch.split(' '):null;let prev=null,u=0;
+   for(let B=0;B<pr.len;B+=hu,u++){let c;if(prog)c=CHN[prog[u%prog.length]];else{const n=pr.ns.find(x=>x.b<=B+1e-6&&x.e>B+1e-6);c=n?chordAt(n.w,S.key):prev}
+    if(B+hu>=pr.len||!c)c=chordM(48+KEYT[S.key]);prev=c;const t=lead+B*spb,cc=c;
+    G.ev.push({t,f:tt=>bass(cc[0],tt)});for(let j=1;j<hu;j++)G.ev.push({t:t+j*spb,f:tt=>pad(cc[1],tt)})}}
+  G.ev.sort((a,b)=>a.t-b.t)}
+ voice();G.t0=ac().currentTime+.15;
+ sizeCv();window.onresize=sizeCv;
+ bindCtrl(()=>{showNow()});showNow();
+ RAF=requestAnimationFrame(frame)}
+function sizeCv(){if(!G)return;const c=G.cv,r=c.parentNode.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;c.style.width=r.width+'px';c.style.height=r.height+'px';G.cx.setTransform(d,0,0,d,0,0);G.W=r.width;G.H=r.height}
+function songTime(){return G.practice?G.vt:AC.currentTime-G.t0}
+function setMood(m,dur=.9){if(!G)return;G.moodT=AC.currentTime+dur;if(G.mood!==m){G.mood=m;const e=$('#masc');if(e)e.innerHTML=mascot(m,52)}}
+function addFx(txt,col){G.fx.push({txt,col,t:AC.currentTime})}
+function hit(n,d){n.st=1;G.combo++;G.max=Math.max(G.max,G.combo);G.snd=n;if(VO&&G.blow!=='auto')VO.tongue();
+ if(G.practice){G.per++;addFx('對了','#fff');updProg()}
+ else if(d<=G.win[0]){G.per++;G.score+=100;G.gauge+=1.35/G.N;addFx('完美','#fff3a0')}else{G.good++;G.score+=50;G.gauge+=.7/G.N;addFx('很棒','#bff0ff')}
+ if(!G.practice)G.score+=Math.min(50,Math.floor(G.combo/10)*10);G.gauge=Math.min(1,G.gauge);
+ if(n.L)G.hold=n;if(G.combo%10===0)setMood('happy',1.2)}
+function holdDone(ok){const n=G.hold;G.hold=null;if(ok){G.hOK++;if(!G.practice){G.score+=50;G.gauge=Math.min(1,G.gauge+.3/G.N)}addFx('吹滿了','#ffd6ec')}else{G.hNG++;addFx('太早停','#ffc9a8');setMood('wow',.6)}}
+function updProg(){const pg=$('#prog');if(pg)pg.textContent=`${G.notes.filter(n=>n.st===1).length} / ${G.N}`}
+function frame(){if(!G)return;const now=AC.currentTime;
+ if(G.blow==='mic'){const l=micLevel();const thr=MIC.thr;BLOWING=G.lastB?l>thr*.6:l>thr;const mm=$('#mm');if(mm)mm.style.width=Math.min(100,l/thr*50)+'%';const bk=document.querySelector('.blowk');if(bk)bk.classList.toggle('on',BLOWING)}
+ const pending=G.notes.find(n=>!n.st);
+ if(G.practice&&!G.paused){const dt=Math.min(.1,now-G.last);let v=G.vt+dt;if(pending&&v>pending.t)v=pending.t;if(G.hold&&v>G.hold.t+G.hold.dur)v=Math.max(G.vt,G.hold.t+G.hold.dur);G.vt=v}
+ G.last=now;const st=songTime(),cf=curF(),cn=NOTE_OF[cf]||null,blowing=G.blow==='auto'?true:BLOWING;
+ const attack=G.blow==='auto'?false:(blowing&&!G.lastB)||(blowing&&cf!==G.lastF);
+ /* 長音：要一直按住（並一直吹）到最後 */
+ if(G.hold){const n=G.hold,end=n.t+n.dur,tol=Math.max(.18,n.dur*.2);if(st>=end)holdDone(true);else if(cf!==n.f||!blowing){if(st<end-tol)holdDone(false);else holdDone(true)}}
+ /* 判定 */
+ if(pending&&!G.hold){const d=st-pending.t;
+  if(G.blow==='auto'){if(d>=-.02&&d<=G.win[1]&&cf===pending.f)hit(pending,Math.max(0,d))}
+  else if(attack&&Math.abs(d)<=G.win[1]){if(cf===pending.f)hit(pending,Math.abs(d));else if(!G.practice){addFx('指法不對','#ffc9a8')}}
+  else if(G.practice&&blowing&&cf===pending.f&&d>=-.02&&G.blow!=='auto'&&G.lastF===cf&&G.lastB){hit(pending,0)}}
+ if(!G.practice){for(const n of G.notes){if(n.t>st)break;if(!n.st&&st-n.t>G.win[1]){n.st=2;G.miss++;G.combo=0;G.gauge=Math.max(0,G.gauge-[1,1.6,2][G.diff]/G.N);addFx('漏掉','#c9c2d6');setMood(G.miss%3===0?'sad':'wow',.7)}}
+  while(G.ei<G.ev.length&&G.ev[G.ei].t<st+.35){const e=G.ev[G.ei++];if(e.t>=st-.05)e.f(G.t0+e.t)}
+  const gv=$('#gv');if(gv){gv.style.width=(G.gauge*100)+'%';gv.classList.toggle('ok',G.gauge>=.7)}const sc=$('#sc');if(sc)sc.textContent=G.score}
+ /* 聲音 */
+ let sounding;if(G.blow==='auto'){const s=G.snd;sounding=s&&st<s.t+s.dur-.05&&st>=s.t-.05;if(s&&s.st===1&&!sounding)G.snd=null}else sounding=blowing;
+ if(VO){if(G.blow==='auto'&&G.snd&&G.lastSnd!==G.snd&&VO.on)VO.tongue();VO.set(cn,!!sounding&&!G.paused)}G.lastSnd=G.snd;
+ /* 提示指法 */
+ const nx=G.hold||pending;guide(G.showF&&nx&&nx.t-st<1.6?nx.f:null);
+ G.lastF=cf;G.lastB=blowing;
+ if(G.mood!=='norm'&&now>G.moodT){G.mood='x';setMood('norm',0)}
+ draw(st);
+ const done=G.practice?G.notes.every(n=>n.st===1)&&!G.hold:st>G.end&&!G.hold;
+ if(done){finish();return}
+ RAF=requestAnimationFrame(frame)}
+function rr(x,X,Y,w,h,r){r=Math.min(r,h/2,w/2);x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function cText(x,txt,cx,cy,size,col,stroke){x.textAlign='center';x.textBaseline='middle';x.font=`900 ${size}px "PingFang TC","Microsoft JhengHei",sans-serif`;
+ const items=[...String(txt)].map(c=>({c,z:ZYON&&/[一-鿿]/.test(c)?ZYC[c]:''}));
+ const zw=size*.42,wOf=it=>it.z?size*1.02+zw:x.measureText(it.c).width;
+ let X=cx-items.reduce((a,it)=>a+wOf(it),0)/2;
+ items.forEach(it=>{const w=wOf(it),mx=X+(it.z?size*.51:w/2);
+  if(stroke){x.lineWidth=size*.18;x.strokeStyle=stroke;x.lineJoin='round';x.strokeText(it.c,mx,cy)}x.fillStyle=col;x.fillText(it.c,mx,cy);
+  if(it.z){let z=it.z,tone='',lt='';if(z[0]==='˙'){lt='˙';z=z.slice(1)}if(/[ˊˇˋ]$/.test(z)){tone=z.slice(-1);z=z.slice(0,-1)}
+   const zs=size*.3,zx=X+size*1.02+zs*.45,arr=[...(lt+z)],y0=cy-(arr.length-1)*zs*.55;x.font=`900 ${zs}px sans-serif`;
+   arr.forEach((ch,i)=>{if(stroke){x.lineWidth=zs*.3;x.strokeText(ch,zx,y0+i*zs*1.1)}x.fillText(ch,zx,y0+i*zs*1.1)});
+   if(tone){if(stroke)x.strokeText(tone,zx+zs*.75,y0+(arr.length-1)*zs*1.1-zs*.2);x.fillText(tone,zx+zs*.75,y0+(arr.length-1)*zs*1.1-zs*.2)}
+   x.font=`900 ${size}px "PingFang TC","Microsoft JhengHei",sans-serif`}
+  X+=w})}
+function draw(st){const x=G.cx,W=G.W,H=G.H;if(!W)return;
+ const gap=Math.min(H/12.5,30),JX=Math.max(70,W*.15),mid=H*.5,yS=s=>mid-(s-34)*gap/2,xT=t=>JX+(t-st)/G.fall*(W-JX);
+ x.fillStyle='#fffaf2';x.fillRect(0,0,W,H);
+ x.strokeStyle='#3a2a4a';x.lineWidth=2;for(let i=0;i<5;i++){const y=yS(30+i*2);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+ x.fillStyle='#3a2a4a';x.font=`${gap*4.6}px serif`;x.textAlign='left';x.textBaseline='middle';x.fillText('𝄞',6,yS(32)+gap*.3);
+ const bb=G.S.bpb===6?3:G.S.bpb;x.strokeStyle='rgba(58,42,74,.35)';x.lineWidth=2;
+ for(let b=0;b<=G.len;b+=bb){const X=xT(G.lead+b*G.spb);if(X<JX-10||X>W)continue;x.beginPath();x.moveTo(X,yS(38));x.lineTo(X,yS(30));x.stroke()}
+ x.fillStyle='rgba(255,138,60,.16)';x.fillRect(JX-gap*1.1,0,gap*2.2,H);x.strokeStyle='#ff8a3c';x.lineWidth=4;x.beginPath();x.moveTo(JX,0);x.lineTo(JX,H);x.stroke();
+ const rx=gap*.78,ry=gap*.58;
+ for(const n of G.notes){if(n.st===1&&n!==G.hold)continue;const X=xT(n.t);if(X>W+80)break;const Xe=xT(n.t+n.dur);if(Xe<-20)continue;
+  const s=stepOf(n.n),y=yS(s),hx=n===G.hold?JX:X,col=ncol(n.n);x.globalAlpha=n.st===2?.25:1;
+  if(n.L){x.fillStyle=col;x.globalAlpha*=.5;rr(x,hx,y-ry*.55,Math.max(0,Xe-hx),ry*1.1,ry*.55);x.fill();x.globalAlpha=n.st===2?.25:1}
+  x.strokeStyle='#3a2a4a';x.lineWidth=2;ledgers(s).forEach(l=>{x.beginPath();x.moveTo(hx-rx*1.6,yS(l));x.lineTo(hx+rx*1.6,yS(l));x.stroke()});
+  if(n.n.includes('b')){x.fillStyle='#3a2a4a';x.font=`900 ${gap*1.4}px serif`;x.textAlign='center';x.fillText('♭',hx-rx*2.1,y-gap*.15)}
+  x.save();x.translate(hx,y);x.rotate(-.3);x.beginPath();x.ellipse(0,0,rx,ry,0,0,7);x.fillStyle=col;x.fill();x.lineWidth=2.6;x.strokeStyle='#3a2a4a';x.stroke();x.restore();
+  if(n===G.hold){x.beginPath();x.arc(JX,y,gap*1.3+Math.sin(st*20)*2,0,7);x.lineWidth=3;x.strokeStyle='#ff8a3c';x.stroke()}
+  const up=s<34;let ly=up?Math.max(y,yS(30))+gap*1.6:Math.min(y,yS(38))-gap*1.5;
+  if(G.showN){x.font=`900 ${Math.round(gap*.85)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='#fffaf2';const lb=solf(n.n);x.strokeText(lb,hx,ly);x.fillStyle='#3a2a4a';x.fillText(lb,hx,ly);
+   const od=octDot(n.n);if(od){x.beginPath();x.arc(hx,ly+(od>0?-gap*.62:gap*.62),2.6,0,7);x.fill()}}
+  if(G.showF&&n.st===0){const fy=up?ly+gap*1.4:ly-gap*1.5;miniFing(x,hx,fy,n.f,Math.max(5,gap*.34))}
+  x.globalAlpha=1}
+ const now=AC.currentTime;G.fx=G.fx.filter(f=>now-f.t<.7);
+ G.fx.forEach(f=>{const a=(now-f.t)/.7;x.globalAlpha=1-a;cText(x,f.txt,JX,H*.16-a*24,Math.min(26,gap*1.1),f.col,'#2a2040');x.globalAlpha=1});
+ if(G.combo>=5)cText(x,G.combo+' 連擊',W/2,Math.min(H*.14,yS(42)-gap),Math.min(40,W*.05),'#ff5c8a','#fff');
+ if(!G.practice&&st<G.lead){const c=G.ev.filter(e=>e.n&&st>=e.t&&st<e.t+(G.S.bpb===6?3:1)*G.spb);if(c.length)cText(x,String(c[c.length-1].n),W/2,mid,Math.min(110,H*.4),'#ff8a3c','#fff')}
+ if(G.practice&&G.per===0&&st<.5)cText(x,'按好指法，音符才會繼續',W/2,H*.14,Math.min(28,W*.04),'#ff8a3c','#fff')}
+function pauseG(){if(!G||G.over||G.paused)return;G.paused=true;if(VO)VO.set(null,false);AC.suspend();
+ const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="box"><h2>休息一下</h2>${mascot('norm',90)}
+ <button class="go" onclick="resumeG(this)"><b>繼續</b></button><button class="go alt" onclick="this.closest('.ov').remove();const s=G.S.id,d=G.diff,p=G.practice;AC.resume();startSong(s,d,p)"><b>重新開始</b></button><button class="x" onclick="this.closest('.ov').remove();AC.resume();scrSongs()">回到歌單</button></div>`;document.body.appendChild(ov)}
+function resumeG(b){b.closest('.ov').remove();G.paused=false;AC.resume().then(()=>{if(G)G.last=AC.currentTime})}
+
+/* ---------- 結果 ---------- */
+function unlocks(ts){const L=[];const add=(o,pre)=>Object.values(o).forEach(t=>{if(t.need&&ts>=t.need)L.push(pre+t.n)});add(BODY,'長笛顏色・');add(METAL,'按鍵顏色・');add(STK,'貼紙・');
+ if(!DB.all)SONGS.forEach(s=>{if(songOpen(s))L.push('新歌・'+s.t)});return L}
+function fingCard(n){return `<div class="fg"><b style="background:${ncol(n)}">${nameHTML(n)}</b>${clarSVG(CL(),FING[n],false,210,'clm')}</div>`}
+function finish(){G.over=true;const g=G,p=P(),before=unlocks(stars());stopLoop();
+ const key=g.S.id+'-'+g.diff,acc=g.practice?1:(g.per+g.good*.5)/g.N,clear=g.practice||g.gauge>=.7-1e-9;
+ let st=0;if(!g.practice&&clear){st=1;if(acc>=.8)st=2;if(acc>=.95||g.miss===0)st=3}
+ let isNew=false;
+ if(!g.practice){const b=p.best[key]||{s:0,st:0,fc:false};isNew=g.score>b.s;p.best[key]={s:Math.max(b.s,g.score),st:Math.max(b.st,st),fc:b.fc||(g.miss===0)};save()}
+ const fresh=unlocks(stars()).filter(x=>!before.includes(x));
+ fanfare(clear);
+ const ov=document.createElement('div');ov.className='res';
+ ov.innerHTML=`<div class="box">
+ <h2>${g.practice?'練習完成！':clear?'過關了！':'差一點點！'}</h2>
+ <div class="rm">${mascot(clear?'happy':'sad',96)}${g.practice?'':`<div class="big">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${.2+i*.25}s">★</i>`).join('')}</div>`}</div>
+ ${g.practice?`<p class="tip">${g.N} 個音全部吹對了！下次試試看普通難度吧。</p>`:`<div class="score">${g.score}<small>分</small>${isNew?'<em>新紀錄</em>':''}</div>
+ <div class="cnt"><span><em>完美</em><b>${g.per}</b></span><span><em>很棒</em><b>${g.good}</b></span><span><em>漏掉</em><b>${g.miss}</b></span>${g.nL?`<span><em>長音吹滿</em><b>${g.hOK}/${g.nL}</b></span>`:''}<span><em>最高連擊</em><b>${g.max}</b></span></div>
+ ${g.miss===0?'<div class="fcb">全連擊！一個都沒有漏掉</div>':''}${clear?'':'<p class="tip">能量條要超過過關線才算過關，再試一次！</p>'}`}
+ ${fresh.length?`<div class="newu"><b>新解鎖</b>${fresh.map(f=>`<span>${f}</span>`).join('')}</div>`:''}
+ <div class="lesson"><h3>這首歌用到的指法</h3><div class="fgs">${usedNotes(g.S).map(n=>fingCard(n)).join('')}</div><p class="sm">橘色是要按住的孔和按鍵。</p></div>
+ <div class="rb"><button class="go" onclick="this.closest('.res').remove();startSong('${g.S.id}',${g.diff},${g.practice?1:0})"><b>再玩一次</b></button><button class="go alt" onclick="this.closest('.res').remove();scrSongs()"><b>回到歌單</b></button></div></div>`;
+ document.body.appendChild(ov)}
+
+/* ---------- 自由吹奏 ---------- */
+function scrFree(){
+ view(`<div class="top"><button class="ib" onclick="scrSongs()">‹</button><div class="who"><b>自由吹奏</b></div><div></div></div>
+ <div class="fstage"><div class="fstaff" id="fs"></div><div class="fname" id="fn"></div></div>
+ <p class="sm c">按住按鍵做出指法，每換一次指法，就會吹出那個音。同一個指法按「吹強一點」可以吹出高音。</p><div class="chips"><button class="chip${FHI?' sel':''}" onclick="FHI=!FHI;this.classList.toggle('sel',FHI);freePlay(true)">吹強一點（高音）</button></div>
+ ${ctrlHTML()}`,'bgS cfree');
+ FREE={};voice();bindCtrl(freeUpd);freeUpd(true)}
+let FREEB='btn';
+async function freeBlow(k,el){if(k==='mic'&&!(await micStart())){toast('沒辦法使用麥克風，請在瀏覽器允許麥克風');return}FREEB=k;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function freeLoop(){if(!FREE)return;if(FREEB==='mic'){const l=micLevel();const nb=BLOWING?l>MIC.thr*.6:l>MIC.thr;if(nb!==BLOWING){BLOWING=nb;mark();freeUpd()}}RAF=requestAnimationFrame(freeLoop)}
+let FREET=0,FHI=false;
+function freePlay(force){const n=FHI&&HIGH_OF[curF()]?HIGH_OF[curF()]:curNote();if(!n||(!force&&n==='G4'&&PRESS.size===0&&!force))return;VO.set(n,false);VO.set(n,true);clearTimeout(FREET);FREET=setTimeout(()=>{if(VO)VO.set(null,false)},700)}
+function freeUpd(init){const n=curNote();showNow();
+ const fs=$('#fs'),fn=$('#fn');if(!fs)return;
+ const n2=FHI&&HIGH_OF[curF()]?HIGH_OF[curF()]:n;fs.innerHTML=n2?noteStaff(n2,140):'';fn.innerHTML=n2?`${nameHTML(n2)}<small>${n2.replace('b','♭').replace(/\d/,'')}</small>`:'<small>這個指法沒有對應的音</small>';
+ if(!init&&PRESS.size)freePlay()}
+
+/* ---------- 指法圖鑑 ---------- */
+let CLSN='C4';
+function scrClass(){const groups=[['低音區',['C4','D4','E4','F4','F#4','G4','A4','Bb4','B4','C5']],['高音區（吹強一點）',['D5','E5','F5','F#5','G5','A5','Bb5','B5','C6']]];
+ view(`<div class="top"><button class="ib" onclick="scrSongs()">‹</button><div class="who"><b>指法圖鑑</b></div><div></div></div>
+ <div class="cls"><div class="card big1h"><div class="bign">${noteStaff(CLSN,130)}<div><b style="background:${ncol(CLSN)}">${nameHTML(CLSN)}</b><small>${CLSN.replace('b','♭')}</small><button class="go alt sm3" onclick="playNote('${CLSN}',ac().currentTime,.6)">聽聽看</button></div></div>
+ ${clarSVG(CL(),FING[CLSN],true)}<p class="sm">橘色是要按住的地方。拇指鍵在長笛的背面，用左手大拇指按；E♭ 鍵和 C 鍵用右手小指按。${HIGH_OF[fkey(FING[CLSN])]||NOTE_OF[fkey(FING[CLSN])]!==CLSN?'<br>這個指法低音、高音都一樣，吹強一點就會變成高音。':''}</p></div>
+ ${groups.map(([t,ns])=>`<h3>${t}</h3><div class="chips">${ns.map(n=>`<button class="chip${n===CLSN?' sel':''}" onclick="CLSN='${n}';scrClass();playNote('${n}',ac().currentTime,.5)">${nameHTML(n)}</button>`).join('')}</div>`).join('')}
+ <div class="card"><p class="sm">・沒有點點的是低音區，上面有點點的是高音區。<br>・長笛的高音 Mi 到高音 Do，指法和低音完全一樣，差別只在吹氣：嘴唇縮小一點、氣吹快一點，聲音就跳高了。<br>・右手小指幾乎一直按著 E♭ 鍵，只有吹 Re 和最低的 Do 時才放開。<br>・長笛是 C 調樂器，遊戲裡的音和鋼琴上的音一樣高。</p></div></div>`,'bgS')}
+
+/* ---------- 設計長笛 ---------- */
+let SHOPTAB='body';
+function scrShop(){const cl=CL(),ts=stars(),L=n=>ts<n&&!DB.all;
+ const card=(sel,lock,need,onclick,inner,name)=>`<button class="it${sel?' sel':''}${lock?' lock':''}" onclick="${lock?`toast('收集到 ${need} 顆星就能用')`:onclick}">${inner}<b>${name}</b><small>${lock?'★'+need+' 解鎖':sel?'使用中':''}</small></button>`;
+ let items='';
+ if(SHOPTAB==='body')items=Object.entries(BODY).map(([id,b])=>card(cl.body===id,L(b.need),b.need,`CL().body='${id}';save();scrShop()`,`<span class="swc" style="background:${b.rb?'linear-gradient(135deg,#ff8fab,#ffd166,#8be0a4,#7fb7ff,#c49bff)':b.c}${b.cr?';opacity:.7':''}"></span>`,b.n)).join('');
+ if(SHOPTAB==='metal')items=Object.entries(METAL).map(([id,m])=>card(cl.metal===id,L(m.need),m.need,`CL().metal='${id}';save();scrShop()`,`<span class="swc" style="background:${m.c}"></span>`,m.n)).join('');
+ if(SHOPTAB==='stk')items=Object.entries(STK).map(([id,s])=>card((cl.stk||[]).includes(id),L(s.need),s.need,`togStk('${id}')`,`<svg viewBox="-20 -20 40 40" width="46">${sticker(id,0,0,1.2)}</svg>`,s.n)).join('');
+ view(`<div class="top"><button class="ib" onclick="scrSongs()">‹</button><div class="who"><b>設計我的長笛</b></div><div class="tot">★ ${ts}</div></div>
+ <div class="myp"><div class="prev">${clarSVG(cl)}<p class="sm c">${BODY[cl.body].n}・${METAL[cl.metal].n}${(cl.stk||[]).length?'・貼紙 '+cl.stk.length+' 張':''}</p></div>
+ <div class="tabs">${[['body','長笛顏色'],['metal','按鍵顏色'],['stk','貼紙']].map(([id,n])=>`<button class="${SHOPTAB===id?'on':''}" onclick="SHOPTAB='${id}';scrShop()">${n}</button>`).join('')}</div>
+ <p class="sm c">吹歌拿到的星星越多，能用的越多！</p><div class="shop">${items}</div></div>`,'bgS')}
+function togStk(id){const c=CL();c.stk=c.stk||[];const i=c.stk.indexOf(id);i<0?c.stk.push(id):c.stk.splice(i,1);save();scrShop()}
+
+document.addEventListener('pointerdown',()=>{try{ac()}catch(e){}},{once:true});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+scrTitle();
+
+</script></body></html>
